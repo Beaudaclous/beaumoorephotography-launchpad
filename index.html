@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Beau Moore Photography — Studio Launchpad & Growth Tracker</title>
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BM Launchpad" />
+
+  <style>
+    /* ==================== DESIGN TOKENS ==================== */
+    :root {
+      --bg-base: #09090b;
+      --bg-surface: #111115;
+      --bg-elevated: #18181d;
+      --bg-hover: #202027;
+      --border: #27272f;
+      --border-strong: #383844;
+      --text-primary: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --amber: #d4a359;
+      --amber-bright: #eab308;
+      --amber-soft: rgba(212, 163, 89, 0.14);
+      --amber-border: rgba(212, 163, 89, 0.38);
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.13);
+      --emerald-border: rgba(52, 211, 153, 0.35);
+      --rose: #f87171;
+      --rose-soft: rgba(248, 113, 113, 0.13);
+      --rose-border: rgba(248, 113, 113, 0.35);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.13);
+      --purple: #c084fc;
+      --purple-soft: rgba(192, 132, 252, 0.13);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+    }
+    @media (min-width: 860px) {
+      body { padding-bottom: 40px; }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--amber); }
+
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-primary);
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+      box-shadow: 0 0 0 2px rgba(212, 163, 89, 0.16);
+    }
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--amber);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ==================== LAYOUT & HEADER ==================== */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    @media (min-width: 640px) { .container { padding: 0 24px; } }
+
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .header-row-1 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-block { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      letter-spacing: 0.14em;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-top: 2px;
+    }
+    .abn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: var(--radius-full);
+      transition: all 0.2s;
+    }
+    .abn-pill:hover { border-color: var(--amber); color: var(--amber); }
+
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      transition: all 0.18s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--amber);
+      color: #09090b;
+      border-color: var(--amber);
+      font-weight: 600;
+    }
+    .btn-primary:hover { background: #e2b46b; border-color: #e2b46b; }
+    .btn-amber-outline {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-border);
+    }
+    .btn-amber-outline:hover { background: rgba(212, 163, 89, 0.22); }
+    .btn-danger {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border-color: var(--rose-border);
+    }
+    .btn-danger:hover { background: rgba(248, 113, 113, 0.22); }
+    .btn-sm { padding: 5px 9px; font-size: 11px; }
+
+    .global-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .progress-track {
+      flex: 1;
+      height: 7px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber), var(--emerald));
+      border-radius: var(--radius-full);
+      transition: width 0.35s ease;
+    }
+    .progress-label {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* ==================== NAVIGATION ==================== */
+    .desktop-nav {
+      display: none;
+      gap: 6px;
+      margin-top: 14px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (min-width: 860px) { .desktop-nav { display: flex; } }
+    .nav-tab {
+      padding: 9px 16px;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .nav-tab:hover { color: var(--text-primary); background: var(--bg-surface); }
+    .nav-tab.active {
+      color: var(--amber);
+      border-bottom-color: var(--amber);
+      background: var(--bg-surface);
+    }
+
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(17, 17, 21, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    @media (min-width: 860px) { .mobile-nav { display: none; } }
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 2px;
+      font-size: 10px;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+    }
+    .mobile-nav-btn.active { color: var(--amber); background: var(--amber-soft); }
+    .mobile-nav-btn svg { width: 18px; height: 18px; }
+
+    /* ==================== SECTIONS & CARDS ==================== */
+    .tab-pane { display: none; padding-top: 20px; animation: fadeIn 0.25s ease; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 2px;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+    .card-elevated {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+    .mb-4 { margin-bottom: 16px; }
+    .mb-6 { margin-bottom: 24px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+
+    .grid { display: grid; gap: 14px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: 1fr; }
+    .grid-5 { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-5 { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+      .grid-5 { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    /* KPI Cards */
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .kpi-label { font-size: 11px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; }
+    .kpi-value { font-size: 22px; font-weight: 700; color: var(--text-primary); font-family: var(--font-mono); line-height: 1.15; }
+    .kpi-sub { font-size: 11px; color: var(--text-muted); }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-urgent { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+    .badge-tech { background: var(--blue-soft); color: var(--blue); border-color: rgba(96, 165, 250, 0.35); }
+    .badge-legal { background: var(--purple-soft); color: var(--purple); border-color: rgba(192, 132, 252, 0.35); }
+    .badge-ig { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .badge-street { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .badge-revenue { background: rgba(234, 179, 8, 0.14); color: var(--amber-bright); border-color: rgba(234, 179, 8, 0.35); }
+    .badge-green { background: var(--emerald-soft); color: var(--emerald); border-color: var(--emerald-border); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+    .badge-red { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
+
+    .pill-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: all 0.18s;
+    }
+    .pill:hover { color: var(--text-primary); border-color: var(--border-strong); }
+    .pill.active { background: var(--amber); color: #09090b; border-color: var(--amber); font-weight: 600; }
+
+    /* Expandable Details / Accordion */
+    details.accordion {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    details.accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 600;
+      user-select: none;
+    }
+    details.accordion summary::-webkit-details-marker { display: none; }
+    details.accordion summary::after {
+      content: "+";
+      color: var(--amber);
+      font-size: 18px;
+      font-weight: 400;
+      transition: transform 0.2s;
+    }
+    details.accordion[open] summary::after { transform: rotate(45deg); }
+    .accordion-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      color: var(--text-secondary);
+      font-size: 13px;
+    }
+
+    /* Task Cards */
+    .task-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      transition: border-color 0.2s;
+    }
+    .task-card.done {
+      border-color: rgba(52, 211, 153, 0.28);
+      background: rgba(17, 17, 21, 0.72);
+    }
+    .task-card.done .task-title { text-decoration: line-through; color: var(--text-muted); }
+    .task-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .task-main { flex: 1; min-width: 0; }
+    .task-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .task-title { font-weight: 600; font-size: 14px; color: var(--text-primary); cursor: pointer; }
+    .task-details {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: none;
+    }
+    .task-card.expanded .task-details { display: block; }
+    .task-note-row {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .task-note-input.has-note {
+      border-color: var(--amber-border);
+      background: rgba(212, 163, 89, 0.06);
+    }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: var(--radius-md); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+    /* Script Box */
+    .script-pre {
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      line-height: 1.55;
+      margin-top: 8px;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .form-grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .form-grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .form-grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 86px;
+      right: 16px;
+      z-index: 70;
+      background: var(--bg-elevated);
+      border: 1px solid var(--amber-border);
+      color: var(--text-primary);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      max-width: 320px;
+    }
+    @media (min-width: 860px) { .toast { bottom: 20px; } }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Utility */
+    .text-amber { color: var(--amber); }
+    .text-emerald { color: var(--emerald); }
+    .text-rose { color: var(--rose); }
+    .text-muted { color: var(--text-muted); }
+    .text-sec { color: var(--text-secondary); }
+    .mono { font-family: var(--font-mono); }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .flex-gap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .divider { height: 1px; background: var(--border); margin: 14px 0; }
+    .chart-box { width: 100%; overflow: hidden; background: var(--bg-base); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; }
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 12.5px;
+      border: 1px solid var(--rose-border);
+      background: var(--rose-soft);
+      color: #fecaca;
+    }
+    .alert-amber {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+      color: #fde68a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="top-header">
+    <div class="container header-inner">
+      <div class="header-row-1">
+        <div class="brand-block">
+          <div>
+            <div class="brand-title">BEAU MOORE PHOTOGRAPHY</div>
+            <div class="brand-sub">Studio Masterplan &amp; Growth OS</div>
+          </div>
+          <button class="abn-pill" onclick="copyText('73 964 989 376', 'ABN 73 964 989 376 copied!')" title="Click to copy ABN">
+            <span>ABN 73 964 989 376</span>
+            <span style="opacity:.7">⧉</span>
+          </button>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn btn-amber-outline" onclick="copyWeeklyReport()">📋 Copy Report</button>
+          <button class="btn" onclick="openModal('syncModal')">☁️ Cloud Sync</button>
+          <button class="btn" onclick="openModal('backupModal')">💾 Backup</button>
+        </div>
+      </div>
+
+      <div class="global-progress-wrap">
+        <div class="progress-track"><div id="globalProgressFill" class="progress-fill" style="width:0%"></div></div>
+        <div id="globalProgressLabel" class="progress-label">0/36 Tasks (0%)</div>
+      </div>
+
+      <!-- Desktop Horizontal Tabs -->
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <button class="nav-tab active" data-tab="overview" onclick="switchTab('overview')">Overview &amp; Lanes</button>
+        <button class="nav-tab" data-tab="roadmap" onclick="switchTab('roadmap')">Master Roadmap</button>
+        <button class="nav-tab" data-tab="instagram" onclick="switchTab('instagram')">Instagram &amp; Ads</button>
+        <button class="nav-tab" data-tab="growth" onclick="switchTab('growth')">Growth &amp; Pipeline</button>
+        <button class="nav-tab" data-tab="compliance" onclick="switchTab('compliance')">ATO Tax &amp; Compliance</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- ==================== TAB 1: OVERVIEW & LANES ==================== -->
+    <section id="tab-overview" class="tab-pane active">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Live Command Center</div>
+          <h1 class="section-title">Executive KPIs</h1>
+        </div>
+        <span class="text-muted" style="font-size:12px;">Dynamically calculated from Roadmap, Pipeline &amp; Tax Vault</span>
+      </div>
+
+      <div id="executiveKpiGrid" class="grid grid-5 mb-6"></div>
+
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Brand Architecture · ABN 73 964 989 376</div>
+          <h2 class="section-title">4 Revenue Lanes Matrix</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mb-6">
+        <!-- Lane 1 -->
+        <details class="accordion" open>
+          <summary>
+            <div>
+              <span class="badge badge-ig" style="margin-bottom:4px;">Primary Hero &amp; Main Grid</span>
+              <div style="font-size:15px;">1. Couples, Portraits &amp; Dating</div>
+            </div>
+          </summary>
+          <div class="accordion-body">
+            <p class="mb-4">Unscripted golden-hour, 35mm film &amp; coastal aerial sessions; <em>Sydney Vacation Gallery</em>; candid <em>Dating &amp; Solo Lifestyle Portraits</em> for men.</p>
+            <div class="card-elevated mb-4">
+              <div style="font-size:11px;text-transform:uppercase;color:var(--amber);margin-bottom:6px;letter-spacing:.08em;">AUD Rate Card</div>
+              <ul style="padding-left:16px;display:grid;gap:4px;">
+                <li><strong>Mini Session:</strong> $195 (20m, 12 photos)</li>
+                <li><strong>Dating &amp; Solo Lifestyle:</strong> $200–$350 (45m candid for men)</li>
+                <li><strong>Full Couples / Portrait:</strong> $350–$395+</li>
+                <li><strong>Sydney Vacation Gallery:</strong> 60m, 30 photos, 50% deposit</li>
+                <li><strong>Add-ons:</strong> 35mm Film Keepsake (+$75–$95 w/ Zorki-4K / Zenit 12xp + 3 physical 4x6 prints), Coastal Drone (+$100–$150), Full Gallery Unlock (+$95)</li>
+              </ul>
+            </div>
+            <div><strong>Channels:</strong> <span class="text-sec">beaumoorephotography.com.au, @beau.james.m, Google Business Profile, Airtasker, Airbnb Services (Sydney), Street POV Reels</span></div>
+          </div>
+        </details>
+
+        <!-- Lane 2 -->
+        <details class="accordion" open>
+          <summary>
+            <div>
+              <span class="badge badge-street" style="margin-bottom:4px;">Included Filter &amp; Commercial Quote</span>
+              <div style="font-size:15px;">2. Hospitality, Events &amp; Brands</div>
+            </div>
+          </summary>
+          <div class="accordion-body">
+            <p class="mb-4">Warm natural-light imagery for coastal cafes, wine bars, boutique Airbnbs, live music venues, and festival exhibitors (e.g., GABS Sydney) with <strong>8:00 AM next-morning selects</strong>.</p>
+            <div class="card-elevated mb-4">
+              <div style="font-size:11px;text-transform:uppercase;color:var(--amber);margin-bottom:6px;letter-spacing:.08em;">AUD Rate Card</div>
+              <ul style="padding-left:16px;display:grid;gap:4px;">
+                <li><strong>Regional Events:</strong> $150–$300/hr</li>
+                <li><strong>Sydney Events:</strong> $200–$450/hr (2-hr min $500–$1,000)</li>
+                <li><strong>Festival Stand Mini-Package:</strong> $350–$450 (90m + 25 edited selects by 8:00 AM next morning)</li>
+                <li><strong>Media Accreditation:</strong> Accred / direct press — fast f/1.4–f/2.8, first 3 songs no flash, portfolio/editorial rights only</li>
+              </ul>
+            </div>
+            <div><strong>Channels:</strong> <span class="text-sec">Direct venue/exhibitor outreach, website commercial quote form, media accreditation pit portfolio</span></div>
+          </div>
+        </details>
+
+        <!-- Lane 3 -->
+        <details class="accordion">
+          <summary>
+            <div>
+              <span class="badge badge-legal" style="margin-bottom:4px;">Zero Social Media · Separate Collateral</span>
+              <div style="font-size:15px;">3. Life Tribute &amp; Legacy Videos</div>
+            </div>
+          </summary>
+          <div class="accordion-body">
+            <p class="mb-4"><strong>The Premium Remembrance Video:</strong> 5–10 min cinematic slideshow, up to 100 restored photos, licensed music, 24–48 hr turnaround. Plus milestone birthdays &amp; old photo-album digitizing.</p>
+            <div class="card-elevated mb-4">
+              <div style="font-size:11px;text-transform:uppercase;color:var(--amber);margin-bottom:6px;letter-spacing:.08em;">AUD Rate Card</div>
+              <ul style="padding-left:16px;display:grid;gap:4px;">
+                <li><strong>Per Video:</strong> $250–$500 (2–4 jobs/mo = $600–$1,500/mo)</li>
+              </ul>
+            </div>
+            <div><strong>Channels:</strong> <span class="text-sec">Nambucca Plaza / IGA notice board flyer + textured B2B brochures walked into independent NSW funeral directors (e.g., Hastings District Funerals) + optional remote Fiverr gig strictly while overseas.</span></div>
+          </div>
+        </details>
+
+        <!-- Lane 4 -->
+        <details class="accordion">
+          <summary>
+            <div>
+              <span class="badge badge-urgent" style="margin-bottom:4px;">Strictly Off Homepage</span>
+              <div style="font-size:15px;">4. Real Estate &amp; Property</div>
+            </div>
+          </summary>
+          <div class="accordion-body">
+            <p class="mb-4">Standard listings, coastal/acreage aerials (CASA-registered Mavic Mini 3 Pro), twilight shoots, and boutique holiday stays with 24-hr turnaround.</p>
+            <div class="card-elevated mb-4">
+              <div style="font-size:11px;text-transform:uppercase;color:var(--amber);margin-bottom:6px;letter-spacing:.08em;">AUD Rate Card &amp; Launch Rule</div>
+              <ul style="padding-left:16px;display:grid;gap:4px;">
+                <li><strong>Rental Listings (Property Managers):</strong> $130–$180 (foot in the door to prove next-morning reliability)</li>
+                <li><strong>Sales Agent Conversion:</strong> 50% off 1st listing or complimentary CASA drone aerials</li>
+                <li><strong>Launch Gate:</strong> Launch unlisted <code>/commercial.html</code> (noindex) + 1-page PDF Rate Card <strong>ONLY after 8–10 sample property photos exist</strong></li>
+              </ul>
+            </div>
+            <div><strong>Channels:</strong> <span class="text-sec">Direct walk-ins/emails to Ray White, LJ Hooker, McGrath, First National; Airbnb Superhosts; Google Business Profile; LinkedIn.</span></div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Unfair Advantage & Tech Stack -->
+      <div class="card">
+        <div class="section-head" style="margin-bottom:12px;">
+          <div>
+            <div class="section-eyebrow">Zero-Subscription Infrastructure</div>
+            <h2 class="section-title">Custom Website Unfair Advantage</h2>
+          </div>
+          <span class="badge badge-green">$0/mo Core Hosting</span>
+        </div>
+        <p class="text-sec mb-4" style="font-size:13px;">
+          <strong>Live Stack:</strong> <code>beaumoorephotography.com.au</code> (GitHub Pages + Cloudflare CDN/SSL) · Cloudflare R2 <code>beaumoore-media</code> (10 GB free / $0 egress) · Worker <code>beaumoore-upload</code> · Built-in PIN-locked Studio Admin CMS · Formspree / Web3Forms email alerts.
+        </p>
+        <div class="grid grid-4">
+          <div class="card-elevated">
+            <div class="text-amber" style="font-weight:600;margin-bottom:4px;">1. Same-Night Street Funnel</div>
+            <p class="text-sec" style="font-size:12px;">Edit 2–3 frames same afternoon, upload via hidden <code>/?admin</code> app, send 1-tap auto-unlock gallery link with a "$50 off full session" banner.</p>
+          </div>
+          <div class="card-elevated">
+            <div class="text-amber" style="font-weight:600;margin-bottom:4px;">2. Live QR Event Galleries</div>
+            <p class="text-sec" style="font-size:12px;">Public PIN-free QR gallery at GABS/gigs pulls attendees directly onto your domain—harvesting warm local Meta Pixel retargeting traffic for $0.</p>
+          </div>
+          <div class="card-elevated">
+            <div class="text-amber" style="font-weight:600;margin-bottom:4px;">3. Built-In Review &amp; Referral</div>
+            <p class="text-sec" style="font-size:12px;">Catch clients at peak dopamine inside delivered galleries with a 1-tap Google Review trigger + two-way referral ($40 off / 5 free extra edits).</p>
+          </div>
+          <div class="card-elevated">
+            <div class="text-amber" style="font-weight:600;margin-bottom:4px;">4. 30-Sec Quote Calculator</div>
+            <p class="text-sec" style="font-size:12px;">Beats "Contact for Pricing" templates—visitors toggle 35mm film and drone add-ons live in AUD before they even realize they're booking.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MASTER ROADMAP ==================== -->
+    <section id="tab-roadmap" class="tab-pane">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">36-Step Execution Plan · Dec 2026 – 2028</div>
+          <h1 class="section-title">Master Roadmap</h1>
+        </div>
+        <div id="roadmapFilterCount" class="text-muted mono" style="font-size:12px;"></div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="pill-bar mb-4" id="phaseFilterPills">
+          <button class="pill active" onclick="setRoadmapFilter('phase', 'all')">All Phases</button>
+          <button class="pill" onclick="setRoadmapFilter('phase', '1')">Phase 1 (Now–Dec '26)</button>
+          <button class="pill" onclick="setRoadmapFilter('phase', '2')">Phase 2 (Late Dec–Jan '27)</button>
+          <button class="pill" onclick="setRoadmapFilter('phase', '3')">Phase 3 (Feb–May '27 Sydney)</button>
+          <button class="pill" onclick="setRoadmapFilter('phase', '4')">Phase 4 (Mid-'27–2028 Port Mac)</button>
+        </div>
+        <div class="flex-between">
+          <div class="pill-bar" id="statusFilterPills">
+            <button class="pill active" onclick="setRoadmapFilter('status', 'all')">All</button>
+            <button class="pill" onclick="setRoadmapFilter('status', 'remaining')">Remaining</button>
+            <button class="pill" onclick="setRoadmapFilter('status', 'completed')">Completed</button>
+          </div>
+          <div style="flex:1;min-width:200px;max-width:340px;">
+            <input type="text" id="roadmapSearch" placeholder="Search tasks, tools, locations..." oninput="renderRoadmap()" />
+          </div>
+        </div>
+      </div>
+
+      <div id="roadmapList" class="grid" style="gap:10px;"></div>
+    </section>
+
+    <!-- ==================== TAB 3: INSTAGRAM & META ADS ENGINE ==================== -->
+    <section id="tab-instagram" class="tab-pane">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">@beau.james.m · Organic + Paid Funnel</div>
+          <h1 class="section-title">Instagram &amp; Meta Ads Engine</h1>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mb-6">
+        <!-- Weekly Organic Cadence -->
+        <div class="card">
+          <div class="flex-between mb-4">
+            <div>
+              <div class="section-eyebrow">Weekly Execution</div>
+              <h2 style="font-family:var(--font-serif);font-size:20px;">Organic Content Cadence</h2>
+            </div>
+            <div class="flex-gap">
+              <span id="igStreakBadge" class="badge badge-amber">Streak: 0 wks</span>
+              <button class="btn btn-sm" onclick="resetWeeklyIg()">Reset Week</button>
+            </div>
+          </div>
+          <div id="igCadenceList" class="grid" style="gap:8px;"></div>
+        </div>
+
+        <!-- 2026 SEO Pre-Flight -->
+        <div class="card">
+          <div class="flex-between mb-4">
+            <div>
+              <div class="section-eyebrow">Every Single Upload</div>
+              <h2 style="font-family:var(--font-serif);font-size:20px;">2026 IG SEO Pre-Flight</h2>
+            </div>
+            <button class="btn btn-sm" onclick="resetSeoChecks()">Clear</button>
+          </div>
+          <div id="igSeoList" class="grid" style="gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- Meta Ads Playbook & Diagnostic Calculator -->
+      <div class="card mb-6">
+        <div class="section-head" style="margin-bottom:12px;">
+          <div>
+            <div class="section-eyebrow">Paid Traffic to beaumoorephotography.com.au</div>
+            <h2 class="section-title">Meta Ads Playbook &amp; Benchmark Diagnostic</h2>
+          </div>
+        </div>
+
+        <div class="alert-box mb-4">
+          <strong>⚠️ NEVER tap "Boost Post" inside the iPhone Instagram App:</strong> Apple charges a 30% App Store service fee on every dollar. Always launch and fund campaigns via <strong>Meta Ads Manager</strong> (<a href="https://business.facebook.com" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">business.facebook.com</a>) on MacBook or mobile browser.
+        </div>
+
+        <div class="grid grid-3 mb-4">
+          <div class="card-elevated">
+            <div class="badge badge-ig mb-4" style="margin-bottom:6px;">Starter ($10–$15/day)</div>
+            <div style="font-weight:600;margin-bottom:4px;">Engagement → Click-to-DM</div>
+            <p class="text-sec" style="font-size:12px;">Best on small budgets. Qualify in 2 DMs, then drop direct link to <code>#book</code>. Broad 15–25 km radius, 9:16 vertical Reels.</p>
+          </div>
+          <div class="card-elevated">
+            <div class="badge badge-green mb-4" style="margin-bottom:6px;">Direct Scale ($15–$30/day)</div>
+            <div style="font-weight:600;margin-bottom:4px;">Leads / Website Conversions</div>
+            <p class="text-sec" style="font-size:12px;">Requires Meta Pixel firing <code>fbq('track','Lead')</code> on booking submit. Meta hunts buyers who complete the form.</p>
+          </div>
+          <div class="card-elevated">
+            <div class="badge badge-tech mb-4" style="margin-bottom:6px;">80/20 Split (Warm 20%)</div>
+            <div style="font-weight:600;margin-bottom:4px;">Warm Retargeting (LPV)</div>
+            <p class="text-sec" style="font-size:12px;">$3–$5/day targeting site visitors, IG engagers &amp; 50% Reel viewers (30–60d). Optimize for <strong>Landing Page Views</strong>, never raw Link Clicks.</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <h3 style="font-size:14px;font-weight:600;margin-bottom:10px;">Weekly Ad &amp; IG Benchmark Diagnostic Calculator</h3>
+        <div class="form-grid form-grid-3 mb-4">
+          <div class="field">
+            <label>3-Sec Hold Rate (%)</label>
+            <input type="number" step="0.1" id="diagHold" placeholder="Target > 65%" oninput="updateDiagnostic()" />
+          </div>
+          <div class="field">
+            <label>Sends / Reach (%)</label>
+            <input type="number" step="0.1" id="diagSends" placeholder="Target > 1.5%" oninput="updateDiagnostic()" />
+          </div>
+          <div class="field">
+            <label>Profile → Web Click (%)</label>
+            <input type="number" step="0.1" id="diagProfile" placeholder="Target > 8%" oninput="updateDiagnostic()" />
+          </div>
+          <div class="field">
+            <label>Ad Link CTR (%)</label>
+            <input type="number" step="0.1" id="diagCtr" placeholder="Target > 1.2%" oninput="updateDiagnostic()" />
+          </div>
+          <div class="field">
+            <label>Cost Per Inquiry ($ AUD)</label>
+            <input type="number" step="1" id="diagCpa" placeholder="Target < $35" oninput="updateDiagnostic()" />
+          </div>
+          <div class="field">
+            <label>Ad Frequency</label>
+            <input type="number" step="0.1" id="diagFreq" placeholder="Cold < 3.0" oninput="updateDiagnostic()" />
+          </div>
+        </div>
+        <div id="diagnosticOutput" class="grid grid-3"></div>
+      </div>
+
+      <!-- Copy-Paste Field & Sales Scripts Vault -->
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">1-Click Copy Templates</div>
+          <h2 class="section-title">Field, DM &amp; Outreach Scripts Vault</h2>
+        </div>
+      </div>
+      <div id="scriptsVault" class="grid" style="gap:10px;"></div>
+    </section>
+
+    <!-- ==================== TAB 4: GROWTH, PIPELINE & REVENUE ==================== -->
+    <section id="tab-growth" class="tab-pane">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Metrics &amp; Deal Flow</div>
+          <h1 class="section-title">Growth, Pipeline &amp; Revenue</h1>
+        </div>
+      </div>
+
+      <!-- Growth Snapshots & Charts -->
+      <div class="card mb-6">
+        <div class="section-head" style="margin-bottom:12px;">
+          <div>
+            <div class="section-eyebrow">Periodic Tracking</div>
+            <h2 style="font-family:var(--font-serif);font-size:20px;">Growth Snapshot Logger &amp; Charts</h2>
+          </div>
+        </div>
+
+        <form onsubmit="addGrowthSnapshot(event)" class="form-grid form-grid-4 mb-4">
+          <div class="field"><label>Date</label><input type="date" id="gsDate" required /></div>
+          <div class="field"><label>IG Followers</label><input type="number" id="gsFollowers" min="0" required placeholder="e.g. 420" /></div>
+          <div class="field"><label>Profile Visits</label><input type="number" id="gsProfileVisits" min="0" placeholder="e.g. 310" /></div>
+          <div class="field"><label>Website Clicks</label><input type="number" id="gsWebClicks" min="0" required placeholder="e.g. 45" /></div>
+          <div class="field"><label>Ad Spend (AUD)</label><input type="number" id="gsAdSpend" min="0" step="0.01" placeholder="0" /></div>
+          <div class="field"><label>Total Reviews</label><input type="number" id="gsReviews" min="0" placeholder="e.g. 3" /></div>
+          <div class="field" style="display:flex;align-items:flex-end;">
+            <button type="submit" class="btn btn-primary" style="width:100%;">+ Log Snapshot</button>
+          </div>
+        </form>
+
+        <div class="grid grid-2 mb-4">
+          <div class="chart-box">
+            <div class="flex-between" style="margin-bottom:6px;">
+              <span style="font-size:11px;text-transform:uppercase;color:var(--amber);letter-spacing:.08em;">IG Followers Trend</span>
+              <span id="chartFollowersLatest" class="mono" style="font-size:12px;color:var(--emerald);"></span>
+            </div>
+            <div id="svgFollowersChart"></div>
+          </div>
+          <div class="chart-box">
+            <div class="flex-between" style="margin-bottom:6px;">
+              <span style="font-size:11px;text-transform:uppercase;color:var(--amber);letter-spacing:.08em;">Website Clicks Trend</span>
+              <span id="chartClicksLatest" class="mono" style="font-size:12px;color:var(--amber);"></span>
+            </div>
+            <div id="svgClicksChart"></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th><th>Followers</th><th>Profile Visits</th><th>Web Clicks</th><th>Ad Spend</th><th>Reviews</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="growthTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Client Inquiry & Shoot Pipeline CRM -->
+      <div class="card mb-6">
+        <div class="flex-between mb-4">
+          <div>
+            <div class="section-eyebrow">Deal Tracker</div>
+            <h2 style="font-family:var(--font-serif);font-size:20px;">Client Inquiry &amp; Shoot Pipeline CRM</h2>
+          </div>
+          <div id="crmSummaryBadges" class="flex-gap"></div>
+        </div>
+
+        <form onsubmit="addPipelineDeal(event)" class="form-grid form-grid-4 mb-4">
+          <div class="field"><label>Client / Venue Name</label><input type="text" id="crmName" required placeholder="e.g. Sarah & Tom" /></div>
+          <div class="field"><label>Date</label><input type="date" id="crmDate" required /></div>
+          <div class="field">
+            <label>Revenue Lane</label>
+            <select id="crmLane">
+              <option value="Portraits/Couples">Portraits/Couples</option>
+              <option value="Dating">Dating</option>
+              <option value="Hospitality/Events">Hospitality/Events</option>
+              <option value="Life Tribute">Life Tribute</option>
+              <option value="Real Estate">Real Estate</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Lead Source</label>
+            <select id="crmSource">
+              <option value="IG Organic">IG Organic</option>
+              <option value="Meta Ad">Meta Ad</option>
+              <option value="Street Portrait">Street Portrait</option>
+              <option value="Airtasker">Airtasker</option>
+              <option value="Airbnb Services">Airbnb Services</option>
+              <option value="Notice Board">Notice Board</option>
+              <option value="Referral">Referral</option>
+              <option value="Direct B2B">Direct B2B</option>
+            </select>
+          </div>
+          <div class="field"><label>Value (AUD)</label><input type="number" id="crmValue" min="0" step="1" required placeholder="395" /></div>
+          <div class="field">
+            <label>Status</label>
+            <select id="crmStatus">
+              <option value="Lead">Lead</option>
+              <option value="Follow-Up">Follow-Up</option>
+              <option value="Booked">Booked</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Review Collected">Review Collected</option>
+            </select>
+          </div>
+          <div class="field"><label>Notes</label><input type="text" id="crmNotes" placeholder="Location, add-ons, deposit..." /></div>
+          <div class="field" style="display:flex;align-items:flex-end;">
+            <button type="submit" class="btn btn-primary" style="width:100%;">+ Add Lead / Shoot</button>
+          </div>
+        </form>
+
+        <div class="flex-between mb-4">
+          <div class="flex-gap">
+            <select id="crmFilterLane" onchange="renderPipeline()" style="width:auto;min-width:150px;">
+              <option value="all">All Lanes</option>
+              <option value="Portraits/Couples">Portraits/Couples</option>
+              <option value="Dating">Dating</option>
+              <option value="Hospitality/Events">Hospitality/Events</option>
+              <option value="Life Tribute">Life Tribute</option>
+              <option value="Real Estate">Real Estate</option>
+            </select>
+            <select id="crmFilterStatus" onchange="renderPipeline()" style="width:auto;min-width:150px;">
+              <option value="all">All Statuses</option>
+              <option value="Lead">Lead</option>
+              <option value="Follow-Up">Follow-Up</option>
+              <option value="Booked">Booked</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Review Collected">Review Collected</option>
+            </select>
+          </div>
+          <span class="text-muted" style="font-size:11px;">Tip: Click any status pill in the table to cycle it forward.</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Client</th><th>Date</th><th>Lane</th><th>Source</th><th>Value</th><th>Status (Click to Cycle)</th><th>Notes</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="crmTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Sunday Night 5-Habit Operating Rhythm -->
+      <div class="card">
+        <div class="flex-between mb-4">
+          <div>
+            <div class="section-eyebrow">Weekly Discipline</div>
+            <h2 style="font-family:var(--font-serif);font-size:20px;">Sunday Night 5-Habit Operating Rhythm</h2>
+          </div>
+          <button class="btn btn-sm" onclick="resetSundayHabits()">Reset Week</button>
+        </div>
+        <div id="sundayHabitsList" class="grid" style="gap:8px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: ATO TAX, GEAR & COMPLIANCE ==================== -->
+    <section id="tab-compliance" class="tab-pane">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Australia FY26–27 · Sole Trader</div>
+          <h1 class="section-title">ATO Tax, Gear &amp; Compliance Vault</h1>
+        </div>
+      </div>
+
+      <!-- Live Compliance Credentials -->
+      <div class="grid grid-2 mb-6">
+        <div class="card">
+          <div class="flex-between mb-4">
+            <span class="badge badge-green">Active Since Apr 2025</span>
+            <button class="btn btn-sm" onclick="copyText('73 964 989 376', 'ABN copied!')">Copy ABN</button>
+          </div>
+          <h3 style="font-size:16px;margin-bottom:4px;">Sole Trader ABN: <span class="mono text-amber">73 964 989 376</span></h3>
+          <p class="text-sec" style="font-size:12.5px;">Trading strictly as <strong>Beau Moore</strong> costs <strong>$0</strong>. Avoid registering extra ASIC trading names (effective 1 Jul 2026: <strong>$47/yr</strong> or <strong>$108/3yr</strong> per name) until a sub-brand generates consistent revenue.</p>
+        </div>
+
+        <div class="card">
+          <div class="flex-between mb-4">
+            <span class="badge badge-tech">CASA Sub-2kg Excluded</span>
+            <span id="casaCountdownBadge" class="badge badge-amber">Set Expiry Date</span>
+          </div>
+          <h3 style="font-size:16px;margin-bottom:8px;">CASA RPA &amp; Mavic Mini 3 Pro ($0 Levy)</h3>
+          <div class="form-grid form-grid-2">
+            <div class="field"><label>ARN Number</label><input type="text" id="credCasaArn" placeholder="e.g. 1234567" oninput="saveCredentials()" /></div>
+            <div class="field"><label>Registration Expiry</label><input type="date" id="credCasaExpiry" onchange="saveCredentials()" /></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="flex-between mb-4">
+            <span class="badge badge-legal">$20M PL + PI Cover</span>
+            <span id="insCountdownBadge" class="badge badge-amber">Set Renewal</span>
+          </div>
+          <h3 style="font-size:16px;margin-bottom:8px;">Photography Public Liability Insurance</h3>
+          <div class="form-grid form-grid-3">
+            <div class="field"><label>Insurer</label><input type="text" id="credInsurer" placeholder="e.g. BizCover / Aon" oninput="saveCredentials()" /></div>
+            <div class="field"><label>Policy #</label><input type="text" id="credPolicy" placeholder="POL-0000" oninput="saveCredentials()" /></div>
+            <div class="field"><label>Renewal Date</label><input type="date" id="credInsRenewal" onchange="saveCredentials()" /></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="flex-between mb-4">
+            <span class="badge badge-ig">Infra Safety Net</span>
+          </div>
+          <h3 style="font-size:16px;margin-bottom:8px;">Cloudflare R2 &amp; Formspree Status</h3>
+          <div class="grid" style="gap:8px;">
+            <label class="flex-gap" style="cursor:pointer;font-size:13px;">
+              <input type="checkbox" id="credR2Alert" onchange="saveCredentials()" />
+              <span>$1 Cloudflare R2 Billing Alert Enabled</span>
+            </label>
+            <label class="flex-gap" style="cursor:pointer;font-size:13px;">
+              <input type="checkbox" id="credFormspree" onchange="saveCredentials()" />
+              <span>Formspree / Web3Forms Webhook Tested &amp; Active</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ATO Gear Deduction, Deferred Loss & $75k GST Meter -->
+      <div class="card mb-6">
+        <div class="section-head" style="margin-bottom:12px;">
+          <div>
+            <div class="section-eyebrow">Financial Ledger &amp; Thresholds</div>
+            <h2 style="font-family:var(--font-serif);font-size:20px;">Gear Deductions, Deferred Loss &amp; $75k GST Meter</h2>
+          </div>
+        </div>
+
+        <div id="taxKpiGrid" class="grid grid-4 mb-4"></div>
+
+        <!-- $75k GST Threshold Meter -->
+        <div class="card-elevated mb-4">
+          <div class="flex-between mb-4" style="margin-bottom:8px;">
+            <div>
+              <div style="font-weight:600;font-size:13px;">Combined Sole Trader $75,000 GST Threshold Meter</div>
+              <div class="text-muted" style="font-size:11.5px;">Tracks Photography Revenue (from Tab 4) + Other Sole Trader ABN Turnover (NDIS / PT / Uber)</div>
+            </div>
+            <div style="width:190px;">
+              <input type="number" id="otherAbnTurnover" min="0" step="100" placeholder="Other ABN Turnover $" oninput="updateOtherTurnover()" />
+            </div>
+          </div>
+          <div class="progress-track" style="height:10px;margin-bottom:6px;">
+            <div id="gstMeterFill" class="progress-fill" style="width:0%"></div>
+          </div>
+          <div id="gstMeterLabel" class="flex-between mono" style="font-size:11.5px;color:var(--text-secondary);"></div>
+        </div>
+
+        <!-- Add Expense Form -->
+        <form onsubmit="addExpense(event)" class="form-grid form-grid-4 mb-4">
+          <div class="field"><label>Date</label><input type="date" id="expDate" required /></div>
+          <div class="field"><label>Description</label><input type="text" id="expDesc" required placeholder="e.g. Kodak Portra 400 + Dev" /></div>
+          <div class="field">
+            <label>Category</label>
+            <select id="expCat">
+              <option value="Gear">Gear</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Insurance">Insurance</option>
+              <option value="Travel">Travel</option>
+              <option value="Film & Prints">Film &amp; Prints</option>
+            </select>
+          </div>
+          <div class="field"><label>Amount (AUD)</label><input type="number" id="expAmount" min="0" step="0.01" required placeholder="150.00" /></div>
+          <div class="field"><label>Business Use (%)</label><input type="number" id="expBizPct" min="1" max="100" value="100" required /></div>
+          <div class="field" style="grid-column: span 2;"><label>ATO Note (Optional)</label><input type="text" id="expNote" placeholder="Instant asset write-off / receipt ref..." /></div>
+          <div class="field" style="display:flex;align-items:flex-end;">
+            <button type="submit" class="btn btn-primary" style="width:100%;">+ Log Expense</button>
+          </div>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th>Biz %</th><th>Deductible</th><th>Note</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="expenseTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ATO Audit Guardrails Accordion -->
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Audit-Proof Rules</div>
+          <h2 class="section-title">ATO Guardrails Reference</h2>
+        </div>
+      </div>
+      <div class="grid" style="gap:10px;">
+        <details class="accordion">
+          <summary>1. TR 97/11 Active Business Proof vs Hobby Checklist</summary>
+          <div class="accordion-body">
+            An Instagram pricing post alone is insufficient. To prove you are carrying on a business: maintain a dedicated business bank sub-account, a 1-page dated business plan, active marketing/outreach logs (screenshots of flyers, pitches, quotes), standardized client contracts/invoices under ABN 73 964 989 376, and a master spreadsheet tracking every receipt, kilometre, and business-vs-personal gear ratio.
+          </div>
+        </details>
+        <details class="accordion">
+          <summary>2. Non-Commercial Loss ($20k Income Test) Quarantine &amp; Indefinite Carry-Forward</summary>
+          <div class="accordion-body">
+            Pre-revenue photography losses cannot offset truck driving wages, Uber Eats, NDIS, or trading income unless photography reaches <strong>$20,000+ assessable income</strong> (or meets another NCL test). Instead, they carry forward <strong>indefinitely</strong> (2028, 2030+) as <strong>Deferred Non-Commercial Losses</strong> to offset future photography profits dollar-for-dollar—provided you never permanently cease carrying on the business.
+          </div>
+        </details>
+        <details class="accordion">
+          <summary>3. Self-Portraits / Branding Shoot Deduction Rule</summary>
+          <div class="accordion-body">
+            Never claim self-portraits or branding shoots under "industry research." Claimable strictly for commercial branding/website use—100% deductible <strong>only</strong> if personal outtakes were deleted and surviving files are used exclusively for business marketing; otherwise strictly apportion business vs personal use.
+          </div>
+        </details>
+        <details class="accordion">
+          <summary>4. Client &amp; Workshop Travel Rules (6+ Consecutive Nights Travel Diary)</summary>
+          <div class="accordion-body">
+            Keep receipts for accommodation, transport, and meals on overnight business shoots or workshops. If any domestic or overseas business trip lasts <strong>6 or more consecutive nights</strong>, the ATO requires a contemporaneous <strong>Travel Diary</strong> logging dates, locations, times, and business activities for every day to substantiate deductions.
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAV ==================== -->
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button class="mobile-nav-btn active" data-tab="overview" onclick="switchTab('overview')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Overview</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="roadmap" onclick="switchTab('roadmap')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Roadmap</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="instagram" onclick="switchTab('instagram')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+      <span>IG &amp; Ads</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="growth" onclick="switchTab('growth')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+      <span>Growth</span>
+    </button>
+    <button class="mobile-nav-btn" data-tab="compliance" onclick="switchTab('compliance')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span>Tax/ATO</span>
+    </button>
+  </nav>
+
+  <!-- ==================== CLOUD SYNC MODAL ==================== -->
+  <div id="syncModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('syncModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-family:var(--font-serif);font-size:20px;">Optional Cloud Sync (Supabase)</h3>
+        <button class="btn btn-sm" onclick="closeModal('syncModal')">✕</button>
+      </div>
+      <p class="text-sec mb-4" style="font-size:12.5px;">
+        Sync your Launchpad state between iPhone and MacBook using standard REST to a Supabase table named <code>app_sync</code> (columns: <code>id text primary key</code>, <code>data jsonb</code>).
+      </p>
+      <div class="grid" style="gap:10px;margin-bottom:14px;">
+        <div class="field"><label>Supabase Project URL</label><input type="url" id="syncUrl" placeholder="https://xxxx.supabase.co" /></div>
+        <div class="field"><label>Supabase Publishable / Anon Key</label><input type="password" id="syncKey" placeholder="sb_publishable_... or eyJ..." /></div>
+        <div class="field"><label>Row ID</label><input type="text" id="syncRowId" placeholder="photo_launchpad" /></div>
+      </div>
+      <div class="flex-gap">
+        <button class="btn btn-primary" onclick="saveSyncConfig(); cloudPush()">⬆️ Push to Cloud</button>
+        <button class="btn btn-amber-outline" onclick="saveSyncConfig(); cloudPull()">⬇️ Pull from Cloud</button>
+        <button class="btn" onclick="saveSyncConfig(); showToast('Sync config saved')">Save Config</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BACKUP MODAL ==================== -->
+  <div id="backupModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('backupModal')">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 style="font-family:var(--font-serif);font-size:20px;">Backup &amp; Restore</h3>
+        <button class="btn btn-sm" onclick="closeModal('backupModal')">✕</button>
+      </div>
+      <p class="text-sec mb-4" style="font-size:12.5px;">
+        All data saves automatically to your browser's <code>localStorage</code>. Export a JSON snapshot anytime for safekeeping or moving devices.
+      </p>
+      <div class="flex-gap mb-4">
+        <button class="btn btn-primary" onclick="exportJson()">⬇️ Export JSON</button>
+        <label class="btn btn-amber-outline" style="cursor:pointer;">
+          ⬆️ Import JSON
+          <input type="file" accept=".json,application/json" onchange="importJson(event)" style="display:none;" />
+        </label>
+      </div>
+      <div class="divider"></div>
+      <div id="resetConfirmArea">
+        <button class="btn btn-danger btn-sm" onclick="showResetConfirm()">Reset All Data to Defaults</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    const STORAGE_KEY = 'beaumoore_photo_launchpad_v1';
+    const SYNC_CONFIG_KEY = 'beaumoore_photo_launchpad_sync_v1';
+
+    // -------------------- MASTER 36-TASK ROADMAP --------------------
+    const DEFAULT_TASKS = [
+      // PHASE 1: Foundation, Tech Lock-In & Christmas Push (Now – Late Dec 2026)
+      { id: 1, phase: '1', badge: 'LEGAL', title: 'Complete CASA Free RPA Operator Accreditation & Register Mavic Mini 3 Pro', details: 'Obtain ARN, complete free online RPA Operator Accreditation (valid 3 yrs), register Mavic Mini 3 Pro via myCASA ($0 levy for ≤500g), and download the OpenSky app.', links: [{ label: 'myCASA Portal ↗', url: 'https://my.casa.gov.au' }] },
+      { id: 2, phase: '1', badge: 'LEGAL', title: 'Arrange $20M Photography Public Liability & Professional Indemnity Insurance', details: 'Must explicitly cover photography (do not rely on fitness/NDIS cover). Mandatory for Sydney venues, council festivals, and Airbnb Services.', links: [] },
+      { id: 3, phase: '1', badge: 'LEGAL', title: 'Establish ATO TR 97/11 Commercial Paper Trail', details: 'Open a dedicated business bank sub-account, save a 1-page dated business plan, log active marketing/outreach screenshots, and track receipts + business-use ratios.', links: [] },
+      { id: 4, phase: '1', badge: 'LEGAL', title: 'Draft 1-Page Client Contract, Model Release & Sole Trader Invoice Template', details: 'Include Beau Moore · ABN 73 964 989 376, 50% non-refundable deposit, free coastal weather rescheduling, usage rights, and turnaround SLA.', links: [] },
+      { id: 5, phase: '1', badge: 'TECH', title: 'Deploy Latest index.html & Set $1 Cloudflare R2 Billing Alert', details: 'Upload latest index.html to Beaudaclous/beaumoorephotography, verify HTTPS & og:image social preview card, and set a $1 alert in Cloudflare Notifications.', links: [] },
+      { id: 6, phase: '1', badge: 'TECH', title: 'Connect Formspree or Web3Forms Webhook & Run Test Email', details: 'Create a free form endpoint, paste into Studio Admin → Settings & Cloud Sync, and click Send Test Email so bookings, reviews & gallery favourites hit your inbox.', links: [{ label: 'Formspree ↗', url: 'https://formspree.io' }, { label: 'Web3Forms ↗', url: 'https://web3forms.com' }] },
+      { id: 7, phase: '1', badge: 'TECH', title: 'Upgrade Cloudflare Worker (beaumoore-upload) with Public /submit Route', details: 'Allow visitors to safely write new bookings and gallery favourites/edit comments (validated by slug + PIN) directly into Studio Admin with 1-click Lightroom filename copy.', links: [] },
+      { id: 8, phase: '1', badge: 'TECH', title: 'Hide Studio Admin Behind /?admin + Silent ABN Tap & Install Phone/Mac PWA', details: 'Remove visible Studio Admin links from header/footer, wire silent tap on ABN 73 964 989 376, add /?admin dynamic manifest, and Add to Home Screen & Mac Dock.', links: [] },
+      { id: 9, phase: '1', badge: 'TECH', title: 'Rename Commercial Category to "Hospitality, Events & Brands" & Add Promo Input', details: 'Update filter pill & booking dropdown. Tuck promo/voucher input behind a quiet "Have a promo or voucher code?" link with ?promo= auto-apply support.', links: [] },
+      { id: 10, phase: '1', badge: 'REVENUE', title: 'Launch Free Google Business Profile', details: 'Set up as a Service Area Business covering Nambucca Heads, Port Macquarie, Mid North Coast & Sydney. List portrait, couples, commercial & drone photography.', links: [{ label: 'Google Business Profile ↗', url: 'https://business.google.com' }] },
+      { id: 11, phase: '1', badge: 'URGENT', title: 'Execute Nambucca Plaza / IGA Notice Board Push (Pre-Christmas)', details: 'Get IGA desk date stamp. Pin 2 separate 200gsm+ matte cardstock flyers with tear-off tabs: Christmas Portrait Vouchers & Life Tribute Videos. Keep 5–10 A6/DL vouchers in glovebox.', links: [] },
+      { id: 12, phase: '1', badge: 'STREET', title: 'Print "Single Card Hack" Business Cards + Order 1 Matte Black NFC/QR Tap Card', details: 'Order 1 NFC/QR card (~$40 AUD one-time) programmed to beaumoorephotography.com.au. Never print "first 5 free" on paper stack—handwrite "Complimentary 20-Min Mini Session (1/5)" on 5 select cards only.', links: [] },
+
+      // PHASE 2: Instagram Overhaul, Early Cash Flow & Airbnb Vetting (Late Dec 2026 – Jan 2027)
+      { id: 13, phase: '2', badge: 'IG/ADS', title: 'Overhaul @beau.james.m Profile & 2026 SEO Settings', details: 'Switch to Professional Account (Photographer), turn Search Engine Indexing ON, set Display Name to "Beau Moore | NSW & Sydney Photographer", add direct UTM bio link, and set 4 Story Highlights (Book/Pricing, Couples, Portraits, Hospitality).', links: [] },
+      { id: 14, phase: '2', badge: 'IG/ADS', title: 'Execute 3-Post Grid Reset & Pin 3 Conversion Posts', details: 'Archive old top 3 + off-brand car/building/dog shots. Post in order: (1) 7-slide Beach Carousel → (2) 7-sec Edits Reel w/ B&W cover → (3) 3-slide Mini-Session Carousel. Pin all 3.', links: [] },
+      { id: 15, phase: '2', badge: 'IG/ADS', title: 'Seed Real Local Followers & Start 15-Min Daily Local Engagement', details: 'Re-add real local network (NO follow-for-follow or dating-app pulls). Spend 10–15 mins/day leaving genuine comments on local coastal cafes, florists, celebrants, and Airbnbs.', links: [] },
+      { id: 16, phase: '2', badge: 'REVENUE', title: 'Run First Organic "Founding Couples Mini-Session Day"', details: '$150–$195, 20-min shoots + 10-min buffers, 10–15 edited photos, 50% deposit. Promote via local NSW community Facebook groups & personal network.', links: [] },
+      { id: 17, phase: '2', badge: 'REVENUE', title: 'Launch Airtasker Profile for Fast Paid Shoots & Reviews', details: 'Bid selectively on $150–$350 portrait/couples/dating jobs (skip $60 race-to-the-bottom). Over-deliver and request a Google + website review from every client.', links: [{ label: 'Airtasker ↗', url: 'https://www.airtasker.com' }] },
+      { id: 18, phase: '2', badge: 'TECH', title: 'Install Meta Pixel + Lead Event + UTM Capture in index.html', details: 'Add Meta Pixel base snippet to <head>, fire fbq("track","Lead") on booking form submit, and capture utm_source into booking payloads for exact ad ROI.', links: [] },
+      { id: 19, phase: '2', badge: 'REVENUE', title: 'Submit Airbnb Services (Photography) Application (Mid–Late Jan 2027)', details: 'Attach live portfolio, $20M PL insurance cert & initial reviews. Bake Airbnb\'s 15% host fee into Sydney package pricing so you launch live in February.', links: [{ label: 'Airbnb Australia ↗', url: 'https://www.airbnb.com.au' }] },
+      { id: 20, phase: '2', badge: 'TECH', title: 'Build 2–3 Fast Local Light & Location Guide Pages', details: 'Create /nambucca-locations & /sydney-golden-hour with sample shots, parking notes, golden-hour timing, and "Book This Spot" CTA for Google SEO + IG "SPOTS" DM funnel.', links: [] },
+      { id: 21, phase: '2', badge: 'REVENUE', title: 'Lock In 3–5 Local Vendor Anchor Partnerships', details: 'Offer 1 boutique coastal Airbnb, 1 florist, 1 celebrant, and 1 specialty cafe a free 45-min shoot in exchange for an IG Collaborator post, Google review, and permanent guest referral placement.', links: [] },
+
+      // PHASE 3: Sydney Commercial Sprint (Feb – May 2027, Alongside Fitness Course)
+      { id: 22, phase: '3', badge: 'REVENUE', title: 'Geo-Shift Profile & Launch Airbnb Services "Sydney Vacation Gallery"', details: 'Shift Display Name & geotags to Sydney. Deliver 60-min guided candid walking shoots around The Rocks / Circular Quay (30 edited photos, 50% deposit).', links: [] },
+      { id: 23, phase: '3', badge: 'STREET', title: 'Run Sydney Street-Portrait POV Reel Walks', details: 'Routes: Walsh Bay→Barangaroo→Observatory Hill & Surry Hills→Crown St→Paddington. Lean kit: 1 digital body + 1 prime + slung film cam + GoPro recording ONLY 60s approach/poses. LEAVE DRONE AT HOME. Optional minimal matte QR back-print tee.', links: [] },
+      { id: 24, phase: '3', badge: 'STREET', title: 'Execute "Same-Night Street Portrait" Gallery Funnel', details: 'Edit 2–3 frames same afternoon, upload via hidden /?admin app, send 1-tap auto-unlock gallery link with "$50 off full session" banner + Collaborator invite.', links: [] },
+      { id: 25, phase: '3', badge: 'REVENUE', title: 'Launch Men\'s Dating & Solo Lifestyle Portraits ($200–$350)', details: 'Natural street/coffee shots for Hinge/Bumble/IG. Partner with a Surry Hills/Paddington barber or tailor for a 15% counter card. NEVER pitch on Bumble BFF.', links: [] },
+      { id: 26, phase: '3', badge: 'REVENUE', title: 'Pitch Sydney Hospitality Venues & GABS / Festival Exhibitors', details: '4–6 wks pre-festival, pitch 10–15 independent breweries/food stalls a $350–$450 90-min stand package + 8:00 AM next-morning selects + public QR event gallery for Meta Pixel capture.', links: [] },
+      { id: 27, phase: '3', badge: 'IG/ADS', title: 'Apply for Concert & Festival Media Accreditation', details: 'Apply via direct press enquiries or Accred. Fast f/1.4–f/2.8 lens, first 3 songs no flash. Editorial/portfolio rights only—use to build paid event credibility.', links: [] },
+      { id: 28, phase: '3', badge: 'IG/ADS', title: 'Shoot Legal Coastal Drone Content Days', details: 'Shoot sunrise/golden hour at Catherine Hill Bay, Terrigal Skillion, Long Reef Headland & Bombo Headland (OpenSky verified, 30m clear of people, no National Parks w/o permit) to sell +$100–$150 aerial add-on.', links: [] },
+      { id: 29, phase: '3', badge: 'REVENUE', title: 'Direct B2B Sydney Funeral Director Outreach', details: 'Walk formal textured brochures into independent Sydney funeral homes as an on-call 48-hr outsourced editor for $250–$500 Life Tribute videos. Zero social media.', links: [] },
+      { id: 30, phase: '3', badge: 'IG/ADS', title: 'Launch Structured Meta Ads via Ads Manager on Desktop', details: 'NEVER iPhone Boost Post (avoids 30% Apple fee). Use 9:16 vertical Reels, broad 15–25 km radius, Click-to-DM $10–$15/day → Website Lead + 20% Warm Retargeting.', links: [{ label: 'Meta Ads Manager ↗', url: 'https://business.facebook.com' }] },
+
+      // PHASE 4: Travel Continuity, Port Macquarie Scale-Up & Real Estate (Mid-2027 – 2028)
+      { id: 31, phase: '4', badge: 'LEGAL', title: 'Maintain Mid-2027 Overseas Business Continuity', details: 'Keep beaumoorephotography.com.au & light IG running during July–Aug St. Petersburg trip so ATO deferred losses survive. Optionally test remote Fiverr gig strictly for Life Tribute/photo restoration.', links: [] },
+      { id: 32, phase: '4', badge: 'REVENUE', title: 'Re-Anchor SEO, Google Business Profile & Funeral Outreach in Port Macquarie', details: 'Target Port Macquarie, Wauchope, Nambucca, Bellingen & Coffs Harbour. Walk Life Tribute brochures to local homes like Hastings District Funerals.', links: [] },
+      { id: 33, phase: '4', badge: 'REVENUE', title: 'Productize Soviet 35mm Film Keepsake & "8:00 AM Next-Morning 5 Selects"', details: 'Sell +$75–$95 35mm Keepsake (Analog Roll gallery tab + 3 physical 4x6 prints mailed in kraft envelope) and standardize 5 next-morning highlight selects across all paid shoots.', links: [] },
+      { id: 34, phase: '4', badge: 'REVENUE', title: 'Shoot 2–3 Sample Properties (8–10 Crisp Interior/Exterior/Drone Shots)', details: 'Photograph a friend\'s renovated home, family property, or local Scotts Head/Nambucca/Port Mac Airbnb with straight verticals, balanced window exposure & coastal drone context.', links: [] },
+      { id: 35, phase: '4', badge: 'TECH', title: 'Launch Unlisted Real Estate Commercial Page (/commercial.html) & 1-Page PDF', details: 'Add noindex tag, omit from main nav. List 3 fixed tiers (Standard Listing, Coastal & Acreage w/ Drone, Prestige Twilight), 24-hr SLA, and ABN 73 964 989 376.', links: [] },
+      { id: 36, phase: '4', badge: 'REVENUE', title: 'Pitch Mid North Coast Real Estate Agencies & Airbnb Superhosts', details: 'Walk into Ray White, LJ Hooker, McGrath & First National. Start with Property Managers ($130–$180 rentals) → convert Sales Agents w/ 50% off 1st listing or free drone + LinkedIn outreach.', links: [] }
+    ];
+
+    const IG_CADENCE_ITEMS = [
+      { id: 'tue', label: 'Tue: Discovery / POV Reel (7–20s, 9:16, 0.6–0.8s cuts, loop, Frame 1 hook)' },
+      { id: 'thu', label: 'Thu: Portfolio / Storytelling Carousel (5–7 slides w/ trending audio + booking final slide)' },
+      { id: 'sat', label: 'Sat: Trial Reel or Shareable Value/BTS Reel (outfit/light guide, dating selfie-vs-portrait, 35mm reveal)' },
+      { id: 'bonus', label: 'Bonus: Client Proof / Offer Carousel (testimonial overlay + "Comment MINI/DATES")' },
+      { id: 'stories', label: 'Daily Stories (3–5 frames + Link Sticker to beaumoorephotography.com.au/#book 2–3x/wk)' },
+      { id: 'engage', label: '15-Min Daily Local Engagement Block (genuine comments on cafes, florists, celebrants, Airbnbs)' },
+      { id: 'collab', label: 'Collaborator Tags Invited on Every Shoot Post' }
+    ];
+
+    const IG_SEO_ITEMS = [
+      { id: 'seo1', label: 'First 125-char keyword opener (exact location + niche search phrase)' },
+      { id: 'seo2', label: 'Custom Alt Text written (100–150 chars, natural scene + NSW location keywords)' },
+      { id: 'seo3', label: 'Frame 1 on-screen text hook (clear visual topic for Reel indexing)' },
+      { id: 'seo4', label: '3–5 specific local hashtags only (no 30-hashtag spam dumps)' },
+      { id: 'seo5', label: 'Exact Location Geotag added (Nambucca / Barangaroo / Port Macquarie)' },
+      { id: 'seo6', label: 'UTM-tagged bio or Story Link Sticker verified' }
+    ];
+
+    const SUNDAY_HABITS = [
+      { id: 'h1', label: 'Speed-to-Lead: Replied to every DM, SMS, email & inquiry within minutes' },
+      { id: 'h2', label: '10-Min Sales Calls: Moved higher-ticket couples/commercial/tribute leads to a quick call' },
+      { id: 'h3', label: '3–5 Day Follow-Up: Sent polite check-ins to every silent quote' },
+      { id: 'h4', label: 'AOV Upsells Offered: Pitched 35mm film (+$75), drone (+$100–$150), or full-gallery unlocks' },
+      { id: 'h5', label: 'Sunday Expense/Km & GST Review: Logged receipts, km, and checked $75k GST meter' }
+    ];
+
+    const SCRIPTS_VAULT = [
+      {
+        title: '1. 60-Second Stranger Street Portrait Script',
+        tag: 'STREET',
+        body: `"Hey! Quick question — I'm a local portrait photographer shooting a golden-hour street series around [Barangaroo / Surry Hills] today. You've got a great vibe — can I grab 3 quick candid shots of you for 60 seconds? Totally free, I'll send you the edited high-res photos tonight!"\n\n[Show back of camera after 3 poses, tap NFC card or grab IG handle]\n"Awesome — I'll edit these over a coffee this arvo and DM you your private 1-tap gallery link tonight."`
+      },
+      {
+        title: '2. Same-Night Street Gallery Delivery & $50 Off Upsell DM',
+        tag: 'STREET',
+        body: `Hey [Name]! Great meeting you out in [Location] today — your street portraits came out so good. Here's your private 1-tap gallery to download the full-res files:\n\n[beaumoorephotography.com.au/?gallery=slug&pin=xxxx]\n\nIf you're happy for me to share these, I'd love to invite you as a Collaborator on IG! Also, since we already clicked today, there's a $50 off voucher inside your gallery if you ever want a full golden-hour or 35mm film session this month. — Beau`
+      },
+      {
+        title: '3. 4-Touch Booking Follow-Up Sequence',
+        tag: 'REVENUE',
+        body: `• IMMEDIATE (Within 5 mins): "Hey [Name]! Thanks for reaching out about a [Package] shoot in [Location]. I've got golden-hour availability on [Date A] and [Date B]. Want to jump on a quick 5-min call or lock one of those in?"\n\n• DAY 2–3: "Hey [Name], just floating this back to the top of your inbox in case it got buried! Still happy to hold [Date] for you if you're keen."\n\n• DAY 7: "Hey [Name] — was just scouting [V-Wall / Barangaroo] at sunset and the light was unreal. No pressure at all, just let me know if you'd like to grab a slot this month!"\n\n• DAY 14 (Close the loop): "Hey [Name], I'll release my hold on those dates for now so other couples can grab them — reach out anytime if you'd like to shoot down the track!"`
+      },
+      {
+        title: '4. GABS / Festival Exhibitor Cold Pitch ($350–$450 Stand Package)',
+        tag: 'REVENUE',
+        body: `Subject: Next-morning photo coverage for [Brewery/Brand] at [GABS Sydney]\n\nHey [Name / Team],\n\nSaw [Brewery/Brand] is pouring at [GABS] next month. Official festival photographers rarely get time to give individual stands dedicated coverage, so I'm booking 3 exhibitors for a flat-rate 90-minute Stand Mini-Package ($395 AUD):\n\n• 90 mins of candid pours, team portraits, branding & crowd reactions\n• 25 edited high-res vertical & horizontal selects delivered by 8:00 AM the next morning (ready to post while the festival is still trending)\n• Optional live QR gallery for your stand guests\n\nPortfolio: https://beaumoorephotography.com.au\nABN 73 964 989 376 · $20M Public Liability insured.\n\nWant me to pencil in a 90-min window for your stand? — Beau`
+      },
+      {
+        title: '5. Real Estate Property Manager / Agent Walk-In & Email Script',
+        tag: 'REVENUE',
+        body: `Subject: Next-morning property & CASA drone photography — Mid North Coast\n\nHi [Name],\n\nI'm Beau Moore, a local Mid North Coast photographer (ABN 73 964 989 376, CASA-registered drone operator). I'm offering local agencies fast, clean property photography with guaranteed next-morning delivery.\n\n• Rental Listings (Property Managers): $150 flat rate\n• Standard Sales Listing + Coastal/Acreage Drone: Custom fixed tiers\n• Trial Offer: 50% off your first sales listing (or complimentary CASA drone aerials) so you can test my turnaround with zero risk.\n\nUnlisted Commercial Rate Card & Samples: https://beaumoorephotography.com.au/commercial.html\n\nHappy to drop by the office this week or cover your next vacant rental. — Beau`
+      },
+      {
+        title: '6. Nambucca Plaza Notice Board — Flyer 1 (Christmas Portrait Vouchers)',
+        tag: 'URGENT',
+        body: `HEADLINE: GIVE A MEMORY THIS CHRISTMAS\nSUBHEAD: Local Golden-Hour Family & Couples Photography — Nambucca Heads\n\nSkip the generic gifts. Treat someone you love to natural, unscripted beach portraits at V-Wall, Shelly Beach, or Scotts Head.\n\n• Golden-Hour Mini Voucher — $195 (20 mins · 12 edited high-res photos)\n• Full Sunset Session Voucher — $350 (60 mins · 35+ edited high-res photos)\n\nPrinted gift vouchers in envelopes available for immediate local handover today!\n\nBeau Moore Photography · ABN 73 964 989 376\nbeaumoorephotography.com.au · [Your Phone Number]`
+      },
+      {
+        title: '7. Nambucca Plaza Notice Board — Flyer 2 (Life Tribute & Legacy Videos)',
+        tag: 'URGENT',
+        body: `HEADLINE: PRESERVE THEIR STORY FOREVER\nSUBHEAD: Cinematic Life Tribute Videos & Old Photo Album Digitizing\n\n• Memorial & Funeral Tribute Videos (5–10 mins, up to 100 restored photos, licensed music, 24–48 hr compassionate turnaround)\n• 60th / 70th / 80th Milestone Birthday Slideshows\n• Safe, in-person local collection & return of fragile printed photo albums in Nambucca Heads\n\nFrom $250 AUD · Local, personal, reliable.\n\nBeau Moore · ABN 73 964 989 376 · [Your Phone Number]`
+      }
+    ];
+
+    const PIPELINE_STATUSES = ['Lead', 'Follow-Up', 'Booked', 'Delivered', 'Review Collected'];
+
+    // -------------------- STATE --------------------
+    function getDefaultState() {
+      const today = new Date().toISOString().slice(0, 10);
+      return {
+        tasks: DEFAULT_TASKS.map(t => ({ id: t.id, done: false, note: '' })),
+        igCadence: {},
+        igStreak: 0,
+        igSeo: {},
+        sundayHabits: {},
+        growthLogs: [
+          { id: 'gs_base', date: today, followers: 180, profileVisits: 95, webClicks: 18, adSpend: 0, reviews: 0 }
+        ],
+        pipeline: [],
+        expenses: [
+          { id: 'exp_1', date: '2026-02-12', desc: 'Camera Lens', category: 'Gear', amount: 1513.24, bizPct: 100, note: 'FY25-26 — Bring in at adjustable value on commencement if not active pre-30 Jun 2026' },
+          { id: 'exp_2', date: '2026-11-15', desc: 'Camera Lenses', category: 'Gear', amount: 3000.00, bizPct: 100, note: 'FY26-27 — Eligible under $20k Instant Asset Write-Off once active; rolls forward as Deferred NCL' }
+        ],
+        otherAbnTurnover: 0,
+        credentials: {
+          casaArn: '',
+          casaExpiry: '',
+          insurer: '',
+          policy: '',
+          insRenewal: '',
+          r2Alert: false,
+          formspree: false
+        },
+        diagnostics: { hold: '', sends: '', profile: '', ctr: '', cpa: '', freq: '' }
+      };
+    }
+
+    let state = getDefaultState();
+    let roadmapFilter = { phase: 'all', status: 'all' };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        state = {
+          ...def,
+          ...parsed,
+          credentials: { ...def.credentials, ...(parsed.credentials || {}) },
+          diagnostics: { ...def.diagnostics, ...(parsed.diagnostics || {}) }
+        };
+        // Ensure all 36 tasks exist
+        const savedMap = new Map((state.tasks || []).map(t => [t.id, t]));
+        state.tasks = DEFAULT_TASKS.map(t => savedMap.get(t.id) || { id: t.id, done: false, note: '' });
+      } catch (e) {
+        console.warn('Failed to load state:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Storage full — export a JSON backup.');
+      }
+    }
+
+    // -------------------- UTILITIES --------------------
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function fmtAud(num) {
+      const n = Number(num) || 0;
+      return '$' + n.toLocaleString('en-AU', { minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function copyText(text, msg = 'Copied to clipboard!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast(msg));
+      }
+      document.body.removeChild(ta);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+      document.querySelectorAll('.nav-tab, .mobile-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModal(id) {
+      if (id === 'syncModal') loadSyncConfigUI();
+      if (id === 'backupModal') {
+        document.getElementById('resetConfirmArea').innerHTML = `<button class="btn btn-danger btn-sm" onclick="showResetConfirm()">Reset All Data to Defaults</button>`;
+      }
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // -------------------- CALCULATED METRICS --------------------
+    function getMetrics() {
+      const totalTasks = DEFAULT_TASKS.length;
+      const doneTasks = state.tasks.filter(t => t.done).length;
+      const roadmapPct = Math.round((doneTasks / totalTasks) * 100);
+
+      const closedStatuses = ['Booked', 'Delivered', 'Review Collected'];
+      const closedDeals = state.pipeline.filter(d => closedStatuses.includes(d.status));
+      const activeLeads = state.pipeline.filter(d => ['Lead', 'Follow-Up'].includes(d.status));
+      const photoRevenue = closedDeals.reduce((s, d) => s + (Number(d.value) || 0), 0);
+      const pipelineValue = activeLeads.reduce((s, d) => s + (Number(d.value) || 0), 0);
+      const convRate = state.pipeline.length ? Math.round((closedDeals.length / state.pipeline.length) * 100) : 0;
+      const aov = closedDeals.length ? Math.round(photoRevenue / closedDeals.length) : 0;
+
+      const totalDeductible = state.expenses.reduce((s, e) => s + ((Number(e.amount) || 0) * ((Number(e.bizPct) || 100) / 100)), 0);
+      const netPosition = photoRevenue - totalDeductible;
+
+      const sortedLogs = [...state.growthLogs].sort((a, b) => a.date.localeCompare(b.date));
+      const latestLog = sortedLogs[sortedLogs.length - 1] || { followers: 0, webClicks: 0, reviews: 0 };
+      const crmReviews = state.pipeline.filter(d => d.status === 'Review Collected').length;
+      const totalReviews = Math.max(Number(latestLog.reviews) || 0, crmReviews);
+
+      return {
+        totalTasks, doneTasks, roadmapPct,
+        photoRevenue, pipelineValue, closedCount: closedDeals.length, activeLeadsCount: activeLeads.length, convRate, aov,
+        totalDeductible, netPosition,
+        followers: Number(latestLog.followers) || 0,
+        webClicks: Number(latestLog.webClicks) || 0,
+        totalReviews
+      };
+    }
+
+    // -------------------- RENDER ALL --------------------
+    function renderAll() {
+      renderHeaderProgress();
+      renderOverview();
+      renderRoadmap();
+      renderInstagramTab();
+      renderGrowthTab();
+      renderComplianceTab();
+    }
+
+    function renderHeaderProgress() {
+      const m = getMetrics();
+      document.getElementById('globalProgressFill').style.width = m.roadmapPct + '%';
+      document.getElementById('globalProgressLabel').textContent = `${m.doneTasks}/${m.totalTasks} Tasks (${m.roadmapPct}%)`;
+    }
+
+    // -------------------- TAB 1: OVERVIEW --------------------
+    function renderOverview() {
+      const m = getMetrics();
+      const reviewPct = Math.min(100, Math.round((m.totalReviews / 10) * 100));
+      const netLabel = m.netPosition >= 0 ? `Net Profit: ${fmtAud(m.netPosition)}` : `Deferred Loss: ${fmtAud(Math.abs(m.netPosition))}`;
+      const netColor = m.netPosition >= 0 ? 'text-emerald' : 'text-amber';
+
+      document.getElementById('executiveKpiGrid').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Roadmap Progress</div>
+          <div class="kpi-value text-amber">${m.roadmapPct}%</div>
+          <div class="kpi-sub">${m.doneTasks} of ${m.totalTasks} milestones done</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Photo Revenue (AUD)</div>
+          <div class="kpi-value text-emerald">${fmtAud(m.photoRevenue)}</div>
+          <div class="kpi-sub ${netColor}">${netLabel}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">IG Followers &amp; Clicks</div>
+          <div class="kpi-value">${m.followers.toLocaleString()}</div>
+          <div class="kpi-sub">${m.webClicks} monthly website clicks</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Leads &amp; Closed Shoots</div>
+          <div class="kpi-value">${m.activeLeadsCount} / ${m.closedCount}</div>
+          <div class="kpi-sub">${m.convRate}% conversion · AOV ${fmtAud(m.aov)}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Verified Reviews</div>
+          <div class="kpi-value">${m.totalReviews} <span style="font-size:13px;color:var(--text-muted)">/ 10</span></div>
+          <div class="progress-track" style="height:5px;margin-top:2px;"><div class="progress-fill" style="width:${reviewPct}%"></div></div>
+        </div>
+      `;
+    }
+
+    // -------------------- TAB 2: MASTER ROADMAP --------------------
+    function setRoadmapFilter(type, value) {
+      roadmapFilter[type] = value;
+      const containerId = type === 'phase' ? 'phaseFilterPills' : 'statusFilterPills';
+      document.querySelectorAll(`#${containerId} .pill`).forEach(btn => {
+        const match = btn.getAttribute('onclick').includes(`'${value}'`);
+        btn.classList.toggle('active', match);
+      });
+      renderRoadmap();
+    }
+
+    function getBadgeClass(badge) {
+      const map = { URGENT: 'badge-urgent', TECH: 'badge-tech', LEGAL: 'badge-legal', 'IG/ADS': 'badge-ig', STREET: 'badge-street', REVENUE: 'badge-revenue' };
+      return map[badge] || 'badge-amber';
+    }
+
+    function renderRoadmap() {
+      const query = (document.getElementById('roadmapSearch')?.value || '').trim().toLowerCase();
+      const taskStateMap = new Map(state.tasks.map(t => [t.id, t]));
+
+      const filtered = DEFAULT_TASKS.filter(t => {
+        const st = taskStateMap.get(t.id) || { done: false, note: '' };
+        if (roadmapFilter.phase !== 'all' && t.phase !== roadmapFilter.phase) return false;
+        if (roadmapFilter.status === 'remaining' && st.done) return false;
+        if (roadmapFilter.status === 'completed' && !st.done) return false;
+        if (query) {
+          const hay = `${t.title} ${t.details} ${t.badge} ${st.note}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('roadmapFilterCount').textContent = `Showing ${filtered.length} of ${DEFAULT_TASKS.length} tasks`;
+
+      const listEl = document.getElementById('roadmapList');
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card text-muted" style="text-align:center;padding:32px;">No tasks match your current filters.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(t => {
+        const st = taskStateMap.get(t.id) || { done: false, note: '' };
+        const hasNote = Boolean(st.note && st.note.trim());
+        const linksHtml = (t.links || []).map(l => `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener" class="btn btn-sm btn-amber-outline" style="margin-top:8px;margin-right:6px;">${escapeHtml(l.label)}</a>`).join('');
+
+        return `
+          <div class="task-card ${st.done ? 'done' : ''}" id="taskCard-${t.id}">
+            <div class="task-top">
+              <input type="checkbox" ${st.done ? 'checked' : ''} onchange="toggleTask(${t.id})" aria-label="Complete task ${t.id}" style="margin-top:2px;" />
+              <div class="task-main">
+                <div class="task-meta">
+                  <span class="mono text-muted" style="font-size:11px;">#${t.id}</span>
+                  <span class="badge ${getBadgeClass(t.badge)}">${escapeHtml(t.badge)}</span>
+                  <span class="badge" style="background:var(--bg-elevated);color:var(--text-secondary);border-color:var(--border);">Phase ${t.phase}</span>
+                  ${hasNote ? '<span class="badge badge-amber">Note Saved</span>' : ''}
+                </div>
+                <div class="task-title" onclick="toggleTaskExpand(${t.id})">${escapeHtml(t.title)}</div>
+                <div class="task-details">
+                  <p>${escapeHtml(t.details)}</p>
+                  ${linksHtml ? `<div>${linksHtml}</div>` : ''}
+                  <div class="task-note-row">
+                    <input type="text" class="task-note-input ${hasNote ? 'has-note' : ''}" value="${escapeHtml(st.note || '')}" placeholder="Add a personal note, date, or link..." onchange="saveTaskNote(${t.id}, this.value)" />
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-sm" onclick="toggleTaskExpand(${t.id})" title="Expand details">▾</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      saveState();
+      renderHeaderProgress();
+      renderOverview();
+      renderRoadmap();
+      showToast(t.done ? `Task #${id} completed!` : `Task #${id} reopened`);
+    }
+
+    function toggleTaskExpand(id) {
+      const el = document.getElementById('taskCard-' + id);
+      if (el) el.classList.toggle('expanded');
+    }
+
+    function saveTaskNote(id, val) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.note = val.trim();
+      saveState();
+      renderRoadmap();
+      showToast('Task note saved');
+    }
+
+    // -------------------- TAB 3: INSTAGRAM & META ADS --------------------
+    function renderInstagramTab() {
+      document.getElementById('igStreakBadge').textContent = `Streak: ${state.igStreak || 0} wks`;
+
+      document.getElementById('igCadenceList').innerHTML = IG_CADENCE_ITEMS.map(item => `
+        <label class="card-elevated flex-gap" style="cursor:pointer;padding:10px 12px;">
+          <input type="checkbox" ${state.igCadence[item.id] ? 'checked' : ''} onchange="toggleIgCadence('${item.id}')" />
+          <span style="font-size:12.5px;${state.igCadence[item.id] ? 'text-decoration:line-through;color:var(--text-muted);' : ''}">${escapeHtml(item.label)}</span>
+        </label>
+      `).join('');
+
+      document.getElementById('igSeoList').innerHTML = IG_SEO_ITEMS.map(item => `
+        <label class="card-elevated flex-gap" style="cursor:pointer;padding:10px 12px;">
+          <input type="checkbox" ${state.igSeo[item.id] ? 'checked' : ''} onchange="toggleIgSeo('${item.id}')" />
+          <span style="font-size:12.5px;${state.igSeo[item.id] ? 'text-decoration:line-through;color:var(--text-muted);' : ''}">${escapeHtml(item.label)}</span>
+        </label>
+      `).join('');
+
+      document.getElementById('scriptsVault').innerHTML = SCRIPTS_VAULT.map((s, idx) => `
+        <details class="accordion">
+          <summary>
+            <div class="flex-gap">
+              <span class="badge ${getBadgeClass(s.tag)}">${escapeHtml(s.tag)}</span>
+              <span>${escapeHtml(s.title)}</span>
+            </div>
+          </summary>
+          <div class="accordion-body">
+            <button class="btn btn-sm btn-amber-outline" onclick="copyScript(${idx})">📋 Copy Script</button>
+            <div class="script-pre">${escapeHtml(s.body)}</div>
+          </div>
+        </details>
+      `).join('');
+
+      // Restore diagnostic inputs
+      const d = state.diagnostics || {};
+      document.getElementById('diagHold').value = d.hold ?? '';
+      document.getElementById('diagSends').value = d.sends ?? '';
+      document.getElementById('diagProfile').value = d.profile ?? '';
+      document.getElementById('diagCtr').value = d.ctr ?? '';
+      document.getElementById('diagCpa').value = d.cpa ?? '';
+      document.getElementById('diagFreq').value = d.freq ?? '';
+      updateDiagnostic(false);
+    }
+
+    function toggleIgCadence(id) {
+      state.igCadence[id] = !state.igCadence[id];
+      saveState();
+      renderInstagramTab();
+    }
+
+    function resetWeeklyIg() {
+      const allDone = IG_CADENCE_ITEMS.every(i => state.igCadence[i.id]);
+      if (allDone) state.igStreak = (state.igStreak || 0) + 1;
+      state.igCadence = {};
+      saveState();
+      renderInstagramTab();
+      showToast(allDone ? `Full week completed! Streak: ${state.igStreak} wks` : 'Weekly cadence reset');
+    }
+
+    function toggleIgSeo(id) {
+      state.igSeo[id] = !state.igSeo[id];
+      saveState();
+      renderInstagramTab();
+    }
+
+    function resetSeoChecks() {
+      state.igSeo = {};
+      saveState();
+      renderInstagramTab();
+    }
+
+    function copyScript(idx) {
+      const s = SCRIPTS_VAULT[idx];
+      if (s) copyText(s.body, `${s.title} copied!`);
+    }
+
+    function updateDiagnostic(shouldSave = true) {
+      const hold = document.getElementById('diagHold').value;
+      const sends = document.getElementById('diagSends').value;
+      const profile = document.getElementById('diagProfile').value;
+      const ctr = document.getElementById('diagCtr').value;
+      const cpa = document.getElementById('diagCpa').value;
+      const freq = document.getElementById('diagFreq').value;
+
+      if (shouldSave) {
+        state.diagnostics = { hold, sends, profile, ctr, cpa, freq };
+        saveState();
+      }
+
+      const cards = [];
+      const evalMetric = (label, valStr, checkFn) => {
+        if (valStr === '' || valStr === null) return;
+        const val = Number(valStr);
+        const res = checkFn(val);
+        cards.push(`
+          <div class="card-elevated">
+            <div class="flex-between" style="margin-bottom:4px;">
+              <span style="font-size:12px;font-weight:600;">${label}</span>
+              <span class="badge badge-${res.color}">${res.status}</span>
+            </div>
+            <p class="text-sec" style="font-size:11.5px;">${res.advice}</p>
+          </div>
+        `);
+      };
+
+      evalMetric('3-Sec Hold Rate', hold, v => v >= 65 ? { color: 'green', status: 'Healthy', advice: 'Strong Frame 1 hook—keep this opening pacing.' } : v >= 50 ? { color: 'amber', status: 'Watch', advice: 'Tighten first 2 seconds; open on movement or eye contact.' } : { color: 'red', status: 'Action', advice: 'Re-cut Frame 1 immediately; add bold on-screen text hook.' });
+      evalMetric('Sends / Reach', sends, v => v >= 1.5 ? { color: 'green', status: 'Healthy', advice: 'High DM share velocity—algorithm will push to non-followers.' } : v >= 0.8 ? { color: 'amber', status: 'Watch', advice: 'Add a clearer "Send this to your partner" cue.' } : { color: 'red', status: 'Action', advice: 'Shift to more shareable location guides or dating before/afters.' });
+      evalMetric('Profile → Web Click', profile, v => v >= 8 ? { color: 'green', status: 'Healthy', advice: 'Bio & pinned posts are converting profile visitors cleanly.' } : v >= 5 ? { color: 'amber', status: 'Watch', advice: 'Tighten bio CTA and ensure Pinned Post #3 shows clear AUD pricing.' } : { color: 'red', status: 'Action', advice: 'Audit bio clarity, remove link friction, and test Story Link Stickers.' });
+      evalMetric('Ad Link CTR', ctr, v => v >= 1.2 ? { color: 'green', status: 'Healthy', advice: 'Creative is stopping the scroll—safe to keep scaling.' } : v >= 0.8 ? { color: 'amber', status: 'Watch', advice: 'Test a fresh 9:16 vertical video hook before raising spend.' } : { color: 'red', status: 'Action', advice: 'Creative ignored—swap first 3 seconds or test a new angle.' });
+      evalMetric('Cost Per Inquiry', cpa, v => v <= 35 ? { color: 'green', status: 'Healthy', advice: 'Strong ROI for $195–$395+ shoots.' } : v <= 55 ? { color: 'amber', status: 'Watch', advice: 'Simplify booking form or test Click-to-DM objective.' } : { color: 'red', status: 'Action', advice: 'Pause ad set; switch to Click-to-DM and refresh creative.' });
+      evalMetric('Ad Frequency', freq, v => v < 3.0 ? { color: 'green', status: 'Healthy', advice: 'Fresh local reach with zero ad fatigue.' } : v <= 4.5 ? { color: 'amber', status: 'Watch', advice: 'Prepare new vertical Reels; regional audience is saturating.' } : { color: 'red', status: 'Action', advice: 'Ad fatigue risk—rotate fresh creative or widen radius.' });
+
+      document.getElementById('diagnosticOutput').innerHTML = cards.length
+        ? cards.join('')
+        : `<div class="text-muted" style="grid-column:1/-1;font-size:12px;">Enter any metric above to get instant Green / Amber / Red diagnostics and corrective actions.</div>`;
+    }
+
+    // -------------------- TAB 4: GROWTH, PIPELINE & REVENUE --------------------
+    function addGrowthSnapshot(e) {
+      e.preventDefault();
+      state.growthLogs.push({
+        id: 'gs_' + Date.now(),
+        date: document.getElementById('gsDate').value,
+        followers: Number(document.getElementById('gsFollowers').value) || 0,
+        profileVisits: Number(document.getElementById('gsProfileVisits').value) || 0,
+        webClicks: Number(document.getElementById('gsWebClicks').value) || 0,
+        adSpend: Number(document.getElementById('gsAdSpend').value) || 0,
+        reviews: Number(document.getElementById('gsReviews').value) || 0
+      });
+      saveState();
+      e.target.reset();
+      document.getElementById('gsDate').value = new Date().toISOString().slice(0, 10);
+      renderOverview();
+      renderGrowthTab();
+      showToast('Growth snapshot logged!');
+    }
+
+    function deleteGrowthSnapshot(id) {
+      state.growthLogs = state.growthLogs.filter(g => g.id !== id);
+      saveState();
+      renderOverview();
+      renderGrowthTab();
+      showToast('Snapshot removed');
+    }
+
+    function buildSvgLineChart(points, color) {
+      if (!points.length) return `<div class="text-muted" style="padding:24px;text-align:center;font-size:12px;">Log a snapshot to see chart</div>`;
+      const w = 420, h = 110, pad = 16;
+      const vals = points.map(p => p.val);
+      const max = Math.max(...vals, 1);
+      const min = Math.min(...vals, 0);
+      const range = Math.max(max - min, 1);
+
+      const coords = points.map((p, i) => {
+        const x = points.length === 1 ? w / 2 : pad + (i / (points.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((p.val - min) / range) * (h - pad * 2);
+        return { x, y, val: p.val, label: p.label };
+      });
+
+      const poly = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      const circles = coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.5" fill="${color}"><title>${c.label}: ${c.val}</title></circle>`).join('');
+      return `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:110px;display:block;">
+          <line x1="${pad}" y1="${h - pad}" x2="${w - pad}" y2="${h - pad}" stroke="#27272f" stroke-width="1" />
+          ${coords.length > 1 ? `<polyline fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}" />` : ''}
+          ${circles}
+        </svg>
+      `;
+    }
+
+    function renderGrowthTab() {
+      const sorted = [...state.growthLogs].sort((a, b) => a.date.localeCompare(b.date));
+      const latest = sorted[sorted.length - 1];
+      document.getElementById('chartFollowersLatest').textContent = latest ? `${latest.followers} total` : '—';
+      document.getElementById('chartClicksLatest').textContent = latest ? `${latest.webClicks} clicks` : '—';
+
+      document.getElementById('svgFollowersChart').innerHTML = buildSvgLineChart(sorted.map(s => ({ label: s.date, val: s.followers })), '#34d399');
+      document.getElementById('svgClicksChart').innerHTML = buildSvgLineChart(sorted.map(s => ({ label: s.date, val: s.webClicks })), '#d4a359');
+
+      const tbody = document.getElementById('growthTableBody');
+      tbody.innerHTML = sorted.length
+        ? [...sorted].reverse().map(g => `
+            <tr>
+              <td class="mono">${escapeHtml(g.date)}</td>
+              <td class="mono text-emerald">${g.followers}</td>
+              <td class="mono">${g.profileVisits}</td>
+              <td class="mono text-amber">${g.webClicks}</td>
+              <td class="mono">${fmtAud(g.adSpend)}</td>
+              <td class="mono">${g.reviews}</td>
+              <td style="text-align:right;"><button class="btn btn-sm btn-danger" onclick="deleteGrowthSnapshot('${g.id}')">✕</button></td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="7" class="text-muted" style="text-align:center;padding:20px;">No snapshots yet.</td></tr>`;
+
+      renderPipeline();
+
+      document.getElementById('sundayHabitsList').innerHTML = SUNDAY_HABITS.map(h => `
+        <label class="card-elevated flex-gap" style="cursor:pointer;padding:10px 12px;">
+          <input type="checkbox" ${state.sundayHabits[h.id] ? 'checked' : ''} onchange="toggleSundayHabit('${h.id}')" />
+          <span style="font-size:12.5px;${state.sundayHabits[h.id] ? 'text-decoration:line-through;color:var(--text-muted);' : ''}">${escapeHtml(h.label)}</span>
+        </label>
+      `).join('');
+    }
+
+    function addPipelineDeal(e) {
+      e.preventDefault();
+      state.pipeline.unshift({
+        id: 'deal_' + Date.now(),
+        name: document.getElementById('crmName').value.trim(),
+        date: document.getElementById('crmDate').value,
+        lane: document.getElementById('crmLane').value,
+        source: document.getElementById('crmSource').value,
+        value: Number(document.getElementById('crmValue').value) || 0,
+        status: document.getElementById('crmStatus').value,
+        notes: document.getElementById('crmNotes').value.trim()
+      });
+      saveState();
+      e.target.reset();
+      document.getElementById('crmDate').value = new Date().toISOString().slice(0, 10);
+      renderOverview();
+      renderPipeline();
+      renderComplianceTab();
+      showToast('Lead / shoot added to pipeline!');
+    }
+
+    function cycleDealStatus(id) {
+      const d = state.pipeline.find(x => x.id === id);
+      if (!d) return;
+      const idx = PIPELINE_STATUSES.indexOf(d.status);
+      d.status = PIPELINE_STATUSES[(idx + 1) % PIPELINE_STATUSES.length];
+      saveState();
+      renderOverview();
+      renderPipeline();
+      renderComplianceTab();
+      showToast(`${d.name} → ${d.status}`);
+    }
+
+    function deleteDeal(id) {
+      state.pipeline = state.pipeline.filter(x => x.id !== id);
+      saveState();
+      renderOverview();
+      renderPipeline();
+      renderComplianceTab();
+      showToast('Entry removed');
+    }
+
+    function renderPipeline() {
+      const m = getMetrics();
+      document.getElementById('crmSummaryBadges').innerHTML = `
+        <span class="badge badge-amber">Pipeline: ${fmtAud(m.pipelineValue)}</span>
+        <span class="badge badge-green">Closed: ${fmtAud(m.photoRevenue)}</span>
+        <span class="badge badge-tech">AOV: ${fmtAud(m.aov)}</span>
+        <span class="badge badge-legal">Conv: ${m.convRate}%</span>
+      `;
+
+      const laneF = document.getElementById('crmFilterLane').value;
+      const statF = document.getElementById('crmFilterStatus').value;
+      const filtered = state.pipeline.filter(d => (laneF === 'all' || d.lane === laneF) && (statF === 'all' || d.status === statF));
+
+      const statusBadge = st => st === 'Review Collected' || st === 'Delivered' ? 'badge-green' : st === 'Booked' ? 'badge-amber' : 'badge-tech';
+
+      document.getElementById('crmTableBody').innerHTML = filtered.length
+        ? filtered.map(d => `
+            <tr>
+              <td style="font-weight:600;">${escapeHtml(d.name)}</td>
+              <td class="mono">${escapeHtml(d.date)}</td>
+              <td>${escapeHtml(d.lane)}</td>
+              <td class="text-sec">${escapeHtml(d.source)}</td>
+              <td class="mono text-emerald">${fmtAud(d.value)}</td>
+              <td><button class="badge ${statusBadge(d.status)}" onclick="cycleDealStatus('${d.id}')" title="Click to advance status">${escapeHtml(d.status)} ↻</button></td>
+              <td class="text-sec">${escapeHtml(d.notes || '—')}</td>
+              <td style="text-align:right;"><button class="btn btn-sm btn-danger" onclick="deleteDeal('${d.id}')">✕</button></td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="8" class="text-muted" style="text-align:center;padding:24px;">No leads or shoots logged yet. Add your first inquiry above.</td></tr>`;
+    }
+
+    function toggleSundayHabit(id) {
+      state.sundayHabits[id] = !state.sundayHabits[id];
+      saveState();
+      renderGrowthTab();
+    }
+
+    function resetSundayHabits() {
+      state.sundayHabits = {};
+      saveState();
+      renderGrowthTab();
+      showToast('Sunday habits reset');
+    }
+
+    // -------------------- TAB 5: ATO TAX, GEAR & COMPLIANCE --------------------
+    function saveCredentials() {
+      state.credentials = {
+        casaArn: document.getElementById('credCasaArn').value.trim(),
+        casaExpiry: document.getElementById('credCasaExpiry').value,
+        insurer: document.getElementById('credInsurer').value.trim(),
+        policy: document.getElementById('credPolicy').value.trim(),
+        insRenewal: document.getElementById('credInsRenewal').value,
+        r2Alert: document.getElementById('credR2Alert').checked,
+        formspree: document.getElementById('credFormspree').checked
+      };
+      saveState();
+      updateCredentialCountdowns();
+    }
+
+    function updateCredentialCountdowns() {
+      const calcBadge = (dateStr, elId, emptyTxt) => {
+        const el = document.getElementById(elId);
+        if (!dateStr) { el.textContent = emptyTxt; el.className = 'badge badge-amber'; return; }
+        const diffDays = Math.ceil((new Date(dateStr) - new Date()) / 86400000);
+        if (diffDays < 0) { el.textContent = `Expired (${Math.abs(diffDays)}d ago)`; el.className = 'badge badge-red'; }
+        else if (diffDays <= 30) { el.textContent = `Due in ${diffDays}d`; el.className = 'badge badge-amber'; }
+        else { el.textContent = `Valid (${diffDays}d left)`; el.className = 'badge badge-green'; }
+      };
+      calcBadge(state.credentials.casaExpiry, 'casaCountdownBadge', 'Set Expiry Date');
+      calcBadge(state.credentials.insRenewal, 'insCountdownBadge', 'Set Renewal');
+    }
+
+    function updateOtherTurnover() {
+      state.otherAbnTurnover = Number(document.getElementById('otherAbnTurnover').value) || 0;
+      saveState();
+      renderGstMeter();
+    }
+
+    function renderGstMeter() {
+      const m = getMetrics();
+      const combined = m.photoRevenue + (Number(state.otherAbnTurnover) || 0);
+      const pct = Math.min(100, Math.round((combined / 75000) * 100));
+      const remaining = Math.max(0, 75000 - combined);
+      const fill = document.getElementById('gstMeterFill');
+      fill.style.width = pct + '%';
+      fill.style.background = pct >= 85 ? 'var(--rose)' : 'linear-gradient(90deg, var(--amber), var(--emerald))';
+      document.getElementById('gstMeterLabel').innerHTML = `
+        <span>Combined ABN Turnover: <strong>${fmtAud(combined)}</strong> (${pct}%)</span>
+        <span>${remaining > 0 ? `${fmtAud(remaining)} remaining before mandatory GST` : '⚠️ GST Registration Required'}</span>
+      `;
+    }
+
+    function addExpense(e) {
+      e.preventDefault();
+      state.expenses.unshift({
+        id: 'exp_' + Date.now(),
+        date: document.getElementById('expDate').value,
+        desc: document.getElementById('expDesc').value.trim(),
+        category: document.getElementById('expCat').value,
+        amount: Number(document.getElementById('expAmount').value) || 0,
+        bizPct: Number(document.getElementById('expBizPct').value) || 100,
+        note: document.getElementById('expNote').value.trim()
+      });
+      saveState();
+      e.target.reset();
+      document.getElementById('expDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('expBizPct').value = 100;
+      renderOverview();
+      renderComplianceTab();
+      showToast('Expense logged!');
+    }
+
+    function deleteExpense(id) {
+      state.expenses = state.expenses.filter(x => x.id !== id);
+      saveState();
+      renderOverview();
+      renderComplianceTab();
+      showToast('Expense deleted');
+    }
+
+    function renderComplianceTab() {
+      const c = state.credentials || {};
+      document.getElementById('credCasaArn').value = c.casaArn || '';
+      document.getElementById('credCasaExpiry').value = c.casaExpiry || '';
+      document.getElementById('credInsurer').value = c.insurer || '';
+      document.getElementById('credPolicy').value = c.policy || '';
+      document.getElementById('credInsRenewal').value = c.insRenewal || '';
+      document.getElementById('credR2Alert').checked = Boolean(c.r2Alert);
+      document.getElementById('credFormspree').checked = Boolean(c.formspree);
+      document.getElementById('otherAbnTurnover').value = state.otherAbnTurnover || '';
+      updateCredentialCountdowns();
+
+      const m = getMetrics();
+      document.getElementById('taxKpiGrid').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Deductible Expenses</div>
+          <div class="kpi-value text-amber">${fmtAud(m.totalDeductible)}</div>
+          <div class="kpi-sub">${state.expenses.length} logged items</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Photo Revenue</div>
+          <div class="kpi-value text-emerald">${fmtAud(m.photoRevenue)}</div>
+          <div class="kpi-sub">Pulled from Tab 4 closed shoots</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">${m.netPosition >= 0 ? 'Net Photo Profit' : 'Deferred NCL Carry-Fwd'}</div>
+          <div class="kpi-value ${m.netPosition >= 0 ? 'text-emerald' : 'text-amber'}">${fmtAud(Math.abs(m.netPosition))}</div>
+          <div class="kpi-sub">${m.netPosition >= 0 ? 'Assessable profit' : 'Carries forward indefinitely'}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">NCL $20k Income Test</div>
+          <div class="kpi-value">${Math.min(100, Math.round((m.photoRevenue / 20000) * 100))}%</div>
+          <div class="kpi-sub">${fmtAud(Math.max(0, 20000 - m.photoRevenue))} to unlock offset</div>
+        </div>
+      `;
+
+      renderGstMeter();
+
+      document.getElementById('expenseTableBody').innerHTML = state.expenses.length
+        ? state.expenses.map(e => {
+            const ded = (Number(e.amount) || 0) * ((Number(e.bizPct) || 100) / 100);
+            return `
+              <tr>
+                <td class="mono">${escapeHtml(e.date)}</td>
+                <td style="font-weight:600;">${escapeHtml(e.desc)}</td>
+                <td><span class="badge badge-amber">${escapeHtml(e.category)}</span></td>
+                <td class="mono">${fmtAud(e.amount)}</td>
+                <td class="mono">${e.bizPct}%</td>
+                <td class="mono text-emerald">${fmtAud(ded)}</td>
+                <td class="text-sec" style="max-width:260px;">${escapeHtml(e.note || '—')}</td>
+                <td style="text-align:right;"><button class="btn btn-sm btn-danger" onclick="deleteExpense('${e.id}')">✕</button></td>
+              </tr>
+            `;
+          }).join('')
+        : `<tr><td colspan="8" class="text-muted" style="text-align:center;padding:20px;">No expenses logged.</td></tr>`;
+    }
+
+    // -------------------- WEEKLY REPORT, BACKUP & CLOUD SYNC --------------------
+    function copyWeeklyReport() {
+      const m = getMetrics();
+      const igDone = IG_CADENCE_ITEMS.filter(i => state.igCadence[i.id]).length;
+      const report = [
+        `BEAU MOORE PHOTOGRAPHY — WEEKLY PROGRESS REPORT`,
+        `ABN: 73 964 989 376 | Date: ${new Date().toISOString().slice(0, 10)}`,
+        `------------------------------------------------`,
+        `• Roadmap Progress: ${m.doneTasks}/${m.totalTasks} tasks (${m.roadmapPct}%)`,
+        `• Photography Revenue: ${fmtAud(m.photoRevenue)} (${m.closedCount} closed shoots, AOV ${fmtAud(m.aov)})`,
+        `• Active Pipeline: ${m.activeLeadsCount} leads (${fmtAud(m.pipelineValue)}) | Conversion: ${m.convRate}%`,
+        `• IG Followers: ${m.followers} | Monthly Website Clicks: ${m.webClicks}`,
+        `• Weekly IG Cadence: ${igDone}/${IG_CADENCE_ITEMS.length} done (Streak: ${state.igStreak || 0} wks)`,
+        `• Verified Reviews: ${m.totalReviews}/10`,
+        `• Deductible Expenses: ${fmtAud(m.totalDeductible)} | ${m.netPosition >= 0 ? 'Net Profit' : 'Deferred Loss'}: ${fmtAud(Math.abs(m.netPosition))}`,
+        `• Combined ABN Turnover vs $75k GST: ${fmtAud(m.photoRevenue + (Number(state.otherAbnTurnover) || 0))} / $75,000`
+      ].join('\n');
+      copyText(report, 'Weekly progress report copied!');
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `beaumoore-launchpad-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('JSON backup downloaded!');
+    }
+
+    function importJson(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || typeof parsed !== 'object') throw new Error('Invalid file');
+          state = { ...getDefaultState(), ...parsed };
+          saveState();
+          renderAll();
+          closeModal('backupModal');
+          showToast('Backup restored successfully!');
+        } catch (err) {
+          showToast('Invalid JSON backup file');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function showResetConfirm() {
+      document.getElementById('resetConfirmArea').innerHTML = `
+        <div class="alert-box alert-amber" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <span>Reset all progress &amp; entries?</span>
+          <div class="flex-gap">
+            <button class="btn btn-danger btn-sm" onclick="confirmResetData()">Yes, Reset</button>
+            <button class="btn btn-sm" onclick="closeModal('backupModal')">Cancel</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function confirmResetData() {
+      state = getDefaultState();
+      saveState();
+      renderAll();
+      closeModal('backupModal');
+      showToast('Reset to defaults');
+    }
+
+    // Optional Supabase REST Cloud Sync
+    function getSyncConfig() {
+      try { return JSON.parse(localStorage.getItem(SYNC_CONFIG_KEY) || '{}'); } catch { return {}; }
+    }
+    function loadSyncConfigUI() {
+      const cfg = getSyncConfig();
+      document.getElementById('syncUrl').value = cfg.url || '';
+      document.getElementById('syncKey').value = cfg.key || '';
+      document.getElementById('syncRowId').value = cfg.rowId || 'photo_launchpad';
+    }
+    function saveSyncConfig() {
+      const cfg = {
+        url: document.getElementById('syncUrl').value.trim().replace(/\/+$/, ''),
+        key: document.getElementById('syncKey').value.trim(),
+        rowId: document.getElementById('syncRowId').value.trim() || 'photo_launchpad'
+      };
+      localStorage.setItem(SYNC_CONFIG_KEY, JSON.stringify(cfg));
+      return cfg;
+    }
+    async function cloudPush() {
+      const cfg = getSyncConfig();
+      if (!cfg.url || !cfg.key) { showToast('Enter Supabase URL & Key first'); return; }
+      try {
+        const res = await fetch(`${cfg.url}/rest/v1/app_sync`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': cfg.key,
+            'Authorization': `Bearer ${cfg.key}`,
+            'Prefer': 'resolution=merge-duplicates'
+          },
+          body: JSON.stringify({ id: cfg.rowId, data: state, updated_at: new Date().toISOString() })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        showToast('Pushed to Supabase cloud!');
+      } catch (err) {
+        showToast('Cloud push failed — check URL/Key/table app_sync');
+      }
+    }
+    async function cloudPull() {
+      const cfg = getSyncConfig();
+      if (!cfg.url || !cfg.key) { showToast('Enter Supabase URL & Key first'); return; }
+      try {
+        const res = await fetch(`${cfg.url}/rest/v1/app_sync?id=eq.${encodeURIComponent(cfg.rowId)}&select=data`, {
+          headers: { 'apikey': cfg.key, 'Authorization': `Bearer ${cfg.key}` }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const rows = await res.json();
+        if (rows?.[0]?.data) {
+          state = { ...getDefaultState(), ...rows[0].data };
+          saveState();
+          renderAll();
+          closeModal('syncModal');
+          showToast('Pulled latest data from cloud!');
+        } else {
+          showToast('No cloud record found for that Row ID');
+        }
+      } catch (err) {
+        showToast('Cloud pull failed — check URL/Key/table app_sync');
+      }
+    }
+
+    // -------------------- DYNAMIC PWA MANIFEST --------------------
+    function injectPwaManifest() {
+      try {
+        const manifest = {
+          name: 'Beau Moore Photography — Launchpad & Growth Tracker',
+          short_name: 'BM Launchpad',
+          start_url: window.location.href,
+          display: 'standalone',
+          background_color: '#09090b',
+          theme_color: '#09090b'
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (e) {}
+    }
+
+    // -------------------- BOOTSTRAP --------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      injectPwaManifest();
+      loadState();
+      const today = new Date().toISOString().slice(0, 10);
+      ['gsDate', 'crmDate', 'expDate'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = today;
+      });
+      renderAll();
+    });
+  </script>
+</body>
+</html>
